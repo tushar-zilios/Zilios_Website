@@ -45,7 +45,10 @@ export default function App() {
             observer = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
-                        entry.target.classList.add("opacity-100", "translate-y-0");
+                        entry.target.classList.add(
+                            "opacity-100",
+                            "translate-y-0",
+                        );
                         entry.target.classList.remove(
                             "opacity-0",
                             "translate-y-10",
@@ -308,10 +311,17 @@ export default function App() {
                                     e.preventDefault();
                                     if (activeTab === item) {
                                         if (item === "Solutions") {
-                                            const element = document.getElementById("solutions-top");
+                                            const element =
+                                                document.getElementById(
+                                                    "solutions-top",
+                                                );
                                             if (element) {
                                                 const yOffset = -80;
-                                                const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                                                const y =
+                                                    element.getBoundingClientRect()
+                                                        .top +
+                                                    window.pageYOffset +
+                                                    yOffset;
                                                 window.scrollTo({
                                                     top: y,
                                                     behavior: "smooth",
@@ -369,9 +379,10 @@ export default function App() {
                                     </span>
                                 </h1>
                                 <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-10 leading-relaxed">
-                                    Empowering high-tier enterprises with AI analytics
-                                    that harmonize timeless human strategy with
-                                    precision-engineered machine intelligence.
+                                    Empowering high-tier enterprises with AI
+                                    analytics that harmonize timeless human
+                                    strategy with precision-engineered machine
+                                    intelligence.
                                 </p>
                                 <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                                     <button
@@ -381,7 +392,9 @@ export default function App() {
                                         Begin Transformation
                                     </button>
                                     <button
-                                        onClick={() => setIsMethodologyOpen(true)}
+                                        onClick={() =>
+                                            setIsMethodologyOpen(true)
+                                        }
                                         className="w-full sm:w-auto border border-inverse-surface/20 hover:border-inverse-surface/60 text-inverse-surface px-10 py-5 rounded-lg font-label-caps transition-all duration-300 hover:bg-surface-container cursor-pointer"
                                     >
                                         Explore Methodology
@@ -420,9 +433,10 @@ export default function App() {
                                             Wisdom &amp; Insight
                                         </h3>
                                         <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-                                            Beyond data processing, we extract the
-                                            narrative. Our AI mirrors human intuition to
-                                            provide depth that standard analytics miss.
+                                            Beyond data processing, we extract
+                                            the narrative. Our AI mirrors human
+                                            intuition to provide depth that
+                                            standard analytics miss.
                                         </p>
                                     </div>
 
@@ -437,9 +451,10 @@ export default function App() {
                                             Innovation &amp; Energy
                                         </h3>
                                         <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-                                            Harnessing dynamic algorithms that evolve
-                                            with your market. We provide the momentum
-                                            required for the modern innovator.
+                                            Harnessing dynamic algorithms that
+                                            evolve with your market. We provide
+                                            the momentum required for the modern
+                                            innovator.
                                         </p>
                                     </div>
 
@@ -454,9 +469,10 @@ export default function App() {
                                             Premium Quality
                                         </h3>
                                         <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-                                            Every interface, every report, and every
-                                            interaction is crafted for the executive who
-                                            demands architectural perfection.
+                                            Every interface, every report, and
+                                            every interaction is crafted for the
+                                            executive who demands architectural
+                                            perfection.
                                         </p>
                                     </div>
                                 </div>
@@ -494,10 +510,11 @@ export default function App() {
                                             Predictive Strategic Alignment
                                         </h3>
                                         <p className="font-body-md text-surface-variant max-w-xl leading-relaxed">
-                                            Our proprietary engine anticipates market
-                                            shifts before they occur, allowing your
-                                            enterprise to pivot with absolute confidence
-                                            and historical wisdom.
+                                            Our proprietary engine anticipates
+                                            market shifts before they occur,
+                                            allowing your enterprise to pivot
+                                            with absolute confidence and
+                                            historical wisdom.
                                         </p>
                                     </div>
                                 </div>
@@ -516,9 +533,9 @@ export default function App() {
                                                 Ethical Core
                                             </h4>
                                             <p className="font-body-md text-on-surface-variant leading-relaxed">
-                                                Zero-bias AI processing designed for
-                                                global compliance and prestige
-                                                standards.
+                                                Zero-bias AI processing designed
+                                                for global compliance and
+                                                prestige standards.
                                             </p>
                                         </div>
                                     </div>
@@ -535,8 +552,9 @@ export default function App() {
                                                 Neural Ecosystem
                                             </h4>
                                             <p className="font-body-md opacity-90 leading-relaxed">
-                                                Seamless integration across your entire
-                                                digital architecture and legacy systems.
+                                                Seamless integration across your
+                                                entire digital architecture and
+                                                legacy systems.
                                             </p>
                                         </div>
                                     </div>
@@ -560,11 +578,12 @@ export default function App() {
                                         Real-Time Cognitive Dashboard
                                     </h2>
                                     <p className="font-body-md text-surface-variant leading-relaxed">
-                                        Take control of your data with our bespoke
-                                        interface, designed exclusively for executive
-                                        decision-makers. Watch neural networks analyze
-                                        international trade, compliance risks, and
-                                        market dynamics in real-time.
+                                        Take control of your data with our
+                                        bespoke interface, designed exclusively
+                                        for executive decision-makers. Watch
+                                        neural networks analyze international
+                                        trade, compliance risks, and market
+                                        dynamics in real-time.
                                     </p>
                                 </div>
 
@@ -628,14 +647,17 @@ export default function App() {
                                         <div className="flex items-center gap-4">
                                             <div className="w-2.5 h-2.5 rounded-full bg-primary animate-ping"></div>
                                             <span className="text-surface-variant text-sm">
-                                                Processing neural analytics for global
-                                                markets...
+                                                Processing neural analytics for
+                                                global markets...
                                             </span>
                                         </div>
                                         <button
                                             onClick={() => {
                                                 setActiveTab("Dashboard");
-                                                window.scrollTo({ top: 0, behavior: "smooth" });
+                                                window.scrollTo({
+                                                    top: 0,
+                                                    behavior: "smooth",
+                                                });
                                             }}
                                             className="text-primary hover:text-primary-container transition-colors text-sm font-label-caps font-bold cursor-pointer"
                                         >
@@ -660,10 +682,11 @@ export default function App() {
                                         Join Zilios Intelligence
                                     </h2>
                                     <p className="font-body-lg text-on-surface-variant max-w-2xl mx-auto leading-relaxed">
-                                        We are building the interface between legacy
-                                        human strategy and state-of-the-art machine
-                                        intelligence. Find your role in defining the
-                                        future of enterprise wisdom.
+                                        We are building the interface between
+                                        legacy human strategy and
+                                        state-of-the-art machine intelligence.
+                                        Find your role in defining the future of
+                                        enterprise wisdom.
                                     </p>
                                 </div>
 
@@ -675,18 +698,16 @@ export default function App() {
                                                 <span className="text-xs font-label-caps bg-primary/10 text-primary px-2.5 py-0.5 rounded-full font-bold">
                                                     Intelligence Group
                                                 </span>
-                                                <span className="text-xs text-on-surface-variant/60 font-label-caps font-bold">
-                                                    Zurich, CH / Hybrid
-                                                </span>
                                             </div>
                                             <h3 className="font-headline-md text-xl font-bold text-on-surface mb-4 group-hover:text-primary transition-colors">
                                                 Principal AI Scientist
                                             </h3>
                                             <p className="font-body-md text-sm text-on-surface-variant leading-relaxed mb-6">
-                                                Advance the frontiers of enterprise AI
-                                                alignment. Lead research in
-                                                high-integrity neural networks,
-                                                reinforcement learning, and zero-leakage
+                                                Advance the frontiers of
+                                                enterprise AI alignment. Lead
+                                                research in high-integrity
+                                                neural networks, reinforcement
+                                                learning, and zero-leakage
                                                 training structures.
                                             </p>
                                             <ul className="space-y-2 mb-8 text-xs text-on-surface-variant">
@@ -694,7 +715,8 @@ export default function App() {
                                                     <span className="material-symbols-outlined text-xs text-primary font-bold">
                                                         check
                                                     </span>{" "}
-                                                    PyTorch, JAX, Distributed Training
+                                                    PyTorch, JAX, Distributed
+                                                    Training
                                                 </li>
                                                 <li className="flex items-center gap-2">
                                                     <span className="material-symbols-outlined text-xs text-primary font-bold">
@@ -707,8 +729,8 @@ export default function App() {
                                                     <span className="material-symbols-outlined text-xs text-primary font-bold">
                                                         check
                                                     </span>{" "}
-                                                    Experience with RLHF & alignment
-                                                    research
+                                                    Experience with RLHF &
+                                                    alignment research
                                                 </li>
                                             </ul>
                                         </div>
@@ -716,7 +738,8 @@ export default function App() {
                                             onClick={() => {
                                                 setCareerFormData((prev) => ({
                                                     ...prev,
-                                                    position: "Principal AI Scientist",
+                                                    position:
+                                                        "Principal AI Scientist",
                                                 }));
                                                 setIsCareersOpen(true);
                                             }}
@@ -733,32 +756,31 @@ export default function App() {
                                                 <span className="text-xs font-label-caps bg-primary/10 text-primary px-2.5 py-0.5 rounded-full font-bold">
                                                     Design & Interface
                                                 </span>
-                                                <span className="text-xs text-on-surface-variant/60 font-label-caps font-bold">
-                                                    London, UK / Hybrid
-                                                </span>
                                             </div>
                                             <h3 className="font-headline-md text-xl font-bold text-on-surface mb-4 group-hover:text-primary transition-colors">
                                                 Lead Cognitive Designer
                                             </h3>
                                             <p className="font-body-md text-sm text-on-surface-variant leading-relaxed mb-6">
-                                                Craft immersive interfaces for executive
-                                                decision-making. Map complex
-                                                high-dimensional models into premium,
-                                                simple data visualization pathways.
+                                                Craft immersive interfaces for
+                                                executive decision-making. Map
+                                                complex high-dimensional models
+                                                into premium, simple data
+                                                visualization pathways.
                                             </p>
                                             <ul className="space-y-2 mb-8 text-xs text-on-surface-variant">
                                                 <li className="flex items-center gap-2">
                                                     <span className="material-symbols-outlined text-xs text-primary font-bold">
                                                         check
                                                     </span>{" "}
-                                                    Premium React/Vite development
+                                                    Premium React/Vite
+                                                    development
                                                 </li>
                                                 <li className="flex items-center gap-2">
                                                     <span className="material-symbols-outlined text-xs text-primary font-bold">
                                                         check
                                                     </span>{" "}
-                                                    5+ years in high-end UI/UX & motion
-                                                    design
+                                                    5+ years in high-end UI/UX &
+                                                    motion design
                                                 </li>
                                                 <li className="flex items-center gap-2">
                                                     <span className="material-symbols-outlined text-xs text-primary font-bold">
@@ -773,7 +795,8 @@ export default function App() {
                                             onClick={() => {
                                                 setCareerFormData((prev) => ({
                                                     ...prev,
-                                                    position: "Lead Cognitive Designer",
+                                                    position:
+                                                        "Lead Cognitive Designer",
                                                 }));
                                                 setIsCareersOpen(true);
                                             }}
@@ -790,38 +813,38 @@ export default function App() {
                                                 <span className="text-xs font-label-caps bg-primary/10 text-primary px-2.5 py-0.5 rounded-full font-bold">
                                                     Infrastructure Group
                                                 </span>
-                                                <span className="text-xs text-on-surface-variant/60 font-label-caps font-bold">
-                                                    San Francisco, CA
-                                                </span>
                                             </div>
                                             <h3 className="font-headline-md text-xl font-bold text-on-surface mb-4 group-hover:text-primary transition-colors">
                                                 Senior Security Architect
                                             </h3>
                                             <p className="font-body-md text-sm text-on-surface-variant leading-relaxed mb-6">
-                                                Maintain security isolation across
-                                                federated models. Design cryptographic
-                                                channels and hardware enclave strategies
-                                                for private-cloud enterprise setups.
+                                                Maintain security isolation
+                                                across federated models. Design
+                                                cryptographic channels and
+                                                hardware enclave strategies for
+                                                private-cloud enterprise setups.
                                             </p>
                                             <ul className="space-y-2 mb-8 text-xs text-on-surface-variant">
                                                 <li className="flex items-center gap-2">
                                                     <span className="material-symbols-outlined text-xs text-primary font-bold">
                                                         check
                                                     </span>{" "}
-                                                    Zero-Knowledge Proofs & Enclave Dev
+                                                    Zero-Knowledge Proofs &
+                                                    Enclave Dev
                                                 </li>
                                                 <li className="flex items-center gap-2">
                                                     <span className="material-symbols-outlined text-xs text-primary font-bold">
                                                         check
                                                     </span>{" "}
-                                                    Rust, C++, Kubernetes orchestration
+                                                    Rust, C++, Kubernetes
+                                                    orchestration
                                                 </li>
                                                 <li className="flex items-center gap-2">
                                                     <span className="material-symbols-outlined text-xs text-primary font-bold">
                                                         check
                                                     </span>{" "}
-                                                    6+ years designing enterprise
-                                                    security nets
+                                                    6+ years designing
+                                                    enterprise security nets
                                                 </li>
                                             </ul>
                                         </div>
@@ -843,8 +866,8 @@ export default function App() {
 
                                 <div className="mt-12 text-center reveal-on-scroll opacity-0 translate-y-10">
                                     <p className="text-on-surface-variant text-sm mb-4">
-                                        Don't see a specific role that matches your
-                                        expertise?
+                                        Don't see a specific role that matches
+                                        your expertise?
                                     </p>
                                     <button
                                         onClick={() => {
@@ -875,12 +898,14 @@ export default function App() {
                                             Ready to redefine your horizon?
                                         </h2>
                                         <p className="font-body-lg text-surface-variant max-w-2xl mx-auto mb-10 leading-relaxed">
-                                            Join the ranks of the world's most visionary
-                                            leaders who trust Zilios for their strategic
-                                            intelligence.
+                                            Join the ranks of the world's most
+                                            visionary leaders who trust Zilios
+                                            for their strategic intelligence.
                                         </p>
                                         <button
-                                            onClick={() => setIsEnquiryOpen(true)}
+                                            onClick={() =>
+                                                setIsEnquiryOpen(true)
+                                            }
                                             className="burnished-gold-gradient text-on-primary px-12 py-5 rounded-lg font-label-caps font-bold transition-all duration-300 hover:scale-105 active:scale-95 shadow-xl shadow-primary/20 cursor-pointer"
                                         >
                                             Request Private Access
@@ -896,9 +921,12 @@ export default function App() {
                         {/* Hero Section */}
                         <header className="relative pt-40 pb-20 md:pt-60 md:pb-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto reveal-on-scroll transition-all duration-1000 opacity-0 translate-y-10">
                             <div className="max-w-4xl">
-                                <span className="font-label-caps text-primary tracking-[0.3em] mb-6 block">OUR PHILOSOPHY</span>
+                                <span className="font-label-caps text-primary tracking-[0.3em] mb-6 block">
+                                    OUR PHILOSOPHY
+                                </span>
                                 <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-background leading-tight mb-8">
-                                    A Legacy of Wisdom,<br />a Future of Innovation.
+                                    A Legacy of Wisdom,
+                                    <br />a Future of Innovation.
                                 </h1>
                                 <div className="w-24 h-1 bg-primary mb-12"></div>
                             </div>
@@ -909,24 +937,49 @@ export default function App() {
                             {/* Left side: Narrative Text */}
                             <div className="flex flex-col justify-center px-margin-mobile md:px-margin-desktop py-20 md:py-32 bg-surface">
                                 <div className="max-w-md">
-                                    <h2 className="font-headline-lg text-headline-lg mb-8 text-on-surface">The Zilios Genesis</h2>
+                                    <h2 className="font-headline-lg text-headline-lg mb-8 text-on-surface">
+                                        The Zilios Genesis
+                                    </h2>
                                     <div className="space-y-6 text-on-surface-variant leading-relaxed">
                                         <p className="font-body-lg text-body-lg">
-                                            Founded on the belief that data without context is mere noise, Zilios represents a bridge between eras. We honor the deep analytical rigor of the past while wielding the transformative power of tomorrow’s artificial intelligence.
+                                            Founded on the belief that data
+                                            without context is mere noise,
+                                            Zilios represents a bridge between
+                                            eras. We honor the deep analytical
+                                            rigor of the past while wielding the
+                                            transformative power of tomorrow’s
+                                            artificial intelligence.
                                         </p>
                                         <p className="font-body-md text-body-md">
-                                            Our journey began in the high-stakes corridors of global finance and humanitarian logistics. We realized that the most sophisticated systems often lacked the one element that defines true success: human foresight.
+                                            Our journey began in the high-stakes
+                                            corridors of global finance and
+                                            humanitarian logistics. We realized
+                                            that the most sophisticated systems
+                                            often lacked the one element that
+                                            defines true success: human
+                                            foresight.
                                         </p>
                                         <p className="font-body-md text-body-md">
-                                            Today, we build "Enlightened Intelligence"—systems designed not just to process, but to understand. We provide the clarity required to lead with confidence in an era of unprecedented complexity.
+                                            Today, we build "Enlightened
+                                            Intelligence"—systems designed not
+                                            just to process, but to understand.
+                                            We provide the clarity required to
+                                            lead with confidence in an era of
+                                            unprecedented complexity.
                                         </p>
                                     </div>
                                     <div
-                                        onClick={() => setIsMethodologyOpen(true)}
+                                        onClick={() =>
+                                            setIsMethodologyOpen(true)
+                                        }
                                         className="mt-12 flex items-center gap-4 group cursor-pointer"
                                     >
-                                        <span className="font-label-caps text-primary group-hover:tracking-widest transition-all duration-300">EXPLORE OUR METHODOLOGY</span>
-                                        <span className="material-symbols-outlined text-primary text-lg">arrow_forward</span>
+                                        <span className="font-label-caps text-primary group-hover:tracking-widest transition-all duration-300">
+                                            EXPLORE OUR METHODOLOGY
+                                        </span>
+                                        <span className="material-symbols-outlined text-primary text-lg">
+                                            arrow_forward
+                                        </span>
                                     </div>
                                 </div>
                             </div>
@@ -941,7 +994,8 @@ export default function App() {
                                 {/* Accent overlay */}
                                 <div className="absolute bottom-12 right-12 p-8 bg-background/90 backdrop-blur-md border border-outline/10 hidden md:block max-w-xs">
                                     <p className="font-label-caps text-on-surface text-[10px] leading-relaxed">
-                                        STU-042 // FOUNDATIONAL ARCHITECTURE<br />
+                                        STU-042 // FOUNDATIONAL ARCHITECTURE
+                                        <br />
                                         ZILIOS INTELLIGENCE RESEARCH HUB
                                     </p>
                                 </div>
@@ -951,13 +1005,23 @@ export default function App() {
                         {/* Quote Section */}
                         <section className="py-32 md:py-48 px-margin-mobile md:px-margin-desktop text-center bg-background reveal-on-scroll transition-all duration-1000 opacity-0 translate-y-10">
                             <div className="max-w-4xl mx-auto">
-                                <span className="material-symbols-outlined text-primary text-5xl mb-8" style={{ fontVariationSettings: "'FILL' 1" }}>format_quote</span>
+                                <span
+                                    className="material-symbols-outlined text-primary text-5xl mb-8"
+                                    style={{
+                                        fontVariationSettings: "'FILL' 1",
+                                    }}
+                                >
+                                    format_quote
+                                </span>
                                 <blockquote className="font-display-lg-mobile md:font-headline-lg text-display-lg-mobile md:text-headline-lg text-on-surface italic leading-snug mb-10">
-                                    "Innovation without wisdom is chaos; wisdom without innovation is stagnation."
+                                    "Innovation without wisdom is chaos; wisdom
+                                    without innovation is stagnation."
                                 </blockquote>
                                 <div className="flex items-center justify-center gap-4">
                                     <div className="h-px w-8 bg-outline-variant"></div>
-                                    <cite className="font-label-caps text-on-surface-variant not-italic tracking-[0.2em]">THE ZILIOS MANIFESTO</cite>
+                                    <cite className="font-label-caps text-on-surface-variant not-italic tracking-[0.2em]">
+                                        THE ZILIOS MANIFESTO
+                                    </cite>
                                     <div className="h-px w-8 bg-outline-variant"></div>
                                 </div>
                             </div>
@@ -969,30 +1033,49 @@ export default function App() {
                                 {/* Card 1 */}
                                 <div className="md:col-span-2 group relative p-10 bg-surface-container border border-outline-variant/15 flex flex-col justify-end min-h-[400px] transition-custom hover:border-primary/40">
                                     <div className="absolute top-10 right-10 opacity-10 group-hover:opacity-100 transition-opacity">
-                                        <span className="material-symbols-outlined text-primary text-6xl">account_balance</span>
+                                        <span className="material-symbols-outlined text-primary text-6xl">
+                                            account_balance
+                                        </span>
                                     </div>
-                                    <h3 className="font-headline-md text-headline-md mb-4">Ethical Guardianship</h3>
+                                    <h3 className="font-headline-md text-headline-md mb-4">
+                                        Ethical Guardianship
+                                    </h3>
                                     <p className="font-body-md text-on-surface-variant max-w-md">
-                                        We ensure every algorithmic decision aligns with human values. Our Ethics Board serves as the final checkpoint for all AI model deployments.
+                                        We ensure every algorithmic decision
+                                        aligns with human values. Our Ethics
+                                        Board serves as the final checkpoint for
+                                        all AI model deployments.
                                     </p>
                                 </div>
                                 {/* Card 2 */}
                                 <div className="group relative p-10 bg-inverse-surface text-inverse-on-surface flex flex-col justify-between min-h-[400px] transition-custom">
-                                    <span className="font-label-caps text-primary-fixed-dim">01 // PRECISION</span>
+                                    <span className="font-label-caps text-primary-fixed-dim">
+                                        01 // PRECISION
+                                    </span>
                                     <div>
-                                        <h3 className="font-headline-md text-headline-md mb-4 text-white">Algorithmic Depth</h3>
+                                        <h3 className="font-headline-md text-headline-md mb-4 text-white">
+                                            Algorithmic Depth
+                                        </h3>
                                         <p className="font-body-md opacity-70">
-                                            Moving beyond surface metrics to uncover the latent patterns that drive global markets.
+                                            Moving beyond surface metrics to
+                                            uncover the latent patterns that
+                                            drive global markets.
                                         </p>
                                     </div>
                                 </div>
                                 {/* Card 3 */}
                                 <div className="group relative p-10 bg-surface-container-high border border-outline-variant/15 flex flex-col justify-between min-h-[400px] transition-custom hover:border-primary/40">
-                                    <span className="font-label-caps text-primary">02 // CLARITY</span>
+                                    <span className="font-label-caps text-primary">
+                                        02 // CLARITY
+                                    </span>
                                     <div>
-                                        <h3 className="font-headline-md text-headline-md mb-4">Human Interface</h3>
+                                        <h3 className="font-headline-md text-headline-md mb-4">
+                                            Human Interface
+                                        </h3>
                                         <p className="font-body-md text-on-surface-variant">
-                                            Sophisticated data visualizations that distill millions of variables into actionable leadership insights.
+                                            Sophisticated data visualizations
+                                            that distill millions of variables
+                                            into actionable leadership insights.
                                         </p>
                                     </div>
                                 </div>
@@ -1005,8 +1088,14 @@ export default function App() {
                                     />
                                     <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
                                     <div className="absolute bottom-10 left-10">
-                                        <h3 className="font-headline-lg text-headline-lg mb-2">Technological Sovereignty</h3>
-                                        <p className="font-body-md text-on-surface-variant max-w-sm">Own your data. Own your future. Zilios provides the tools to maintain digital independence.</p>
+                                        <h3 className="font-headline-lg text-headline-lg mb-2">
+                                            Technological Sovereignty
+                                        </h3>
+                                        <p className="font-body-md text-on-surface-variant max-w-sm">
+                                            Own your data. Own your future.
+                                            Zilios provides the tools to
+                                            maintain digital independence.
+                                        </p>
                                     </div>
                                 </div>
                             </div>
@@ -1022,7 +1111,8 @@ export default function App() {
                                     Intelligence Dashboard
                                 </h1>
                                 <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
-                                    Real-time predictive analytics and platform efficiency metrics powered by Zilios Core.
+                                    Real-time predictive analytics and platform
+                                    efficiency metrics powered by Zilios Core.
                                 </p>
                             </div>
 
@@ -1031,11 +1121,17 @@ export default function App() {
                                 {/* KPI 1: Growth */}
                                 <div className="bg-inverse-surface p-8 rounded-xl border border-outline/10 flex flex-col justify-between group hover:border-primary/40 transition-colors reveal-on-scroll opacity-0 translate-y-10">
                                     <div className="flex justify-between items-start mb-6">
-                                        <span className="font-label-caps text-secondary-fixed-dim">MRR Growth (MoM)</span>
-                                        <span className="material-symbols-outlined text-primary-fixed-dim">trending_up</span>
+                                        <span className="font-label-caps text-secondary-fixed-dim">
+                                            MRR Growth (MoM)
+                                        </span>
+                                        <span className="material-symbols-outlined text-primary-fixed-dim">
+                                            trending_up
+                                        </span>
                                     </div>
                                     <div>
-                                        <div className="font-headline-lg text-headline-lg text-inverse-on-surface mb-4">+34.2%</div>
+                                        <div className="font-headline-lg text-headline-lg text-inverse-on-surface mb-4">
+                                            +34.2%
+                                        </div>
                                         <div className="h-12 w-full flex items-end gap-1.5">
                                             <div className="w-full h-4 bg-primary/20 rounded-sm"></div>
                                             <div className="w-full h-6 bg-primary/30 rounded-sm"></div>
@@ -1049,11 +1145,17 @@ export default function App() {
                                 {/* KPI 2: Efficiency */}
                                 <div className="bg-inverse-surface p-8 rounded-xl border border-outline/10 flex flex-col justify-between group hover:border-primary/40 transition-colors reveal-on-scroll opacity-0 translate-y-10 delay-75">
                                     <div className="flex justify-between items-start mb-6">
-                                        <span className="font-label-caps text-secondary-fixed-dim">Task Success Rate</span>
-                                        <span className="material-symbols-outlined text-primary-fixed-dim">bolt</span>
+                                        <span className="font-label-caps text-secondary-fixed-dim">
+                                            Task Success Rate
+                                        </span>
+                                        <span className="material-symbols-outlined text-primary-fixed-dim">
+                                            bolt
+                                        </span>
                                     </div>
                                     <div>
-                                        <div className="font-headline-lg text-headline-lg text-inverse-on-surface mb-4">99.87%</div>
+                                        <div className="font-headline-lg text-headline-lg text-inverse-on-surface mb-4">
+                                            99.87%
+                                        </div>
                                         <div className="h-12 w-full flex items-end gap-1.5">
                                             <div className="w-full h-8 bg-primary rounded-sm"></div>
                                             <div className="w-full h-10 bg-primary rounded-sm"></div>
@@ -1067,11 +1169,17 @@ export default function App() {
                                 {/* KPI 3: Latency */}
                                 <div className="bg-inverse-surface p-8 rounded-xl border border-outline/10 flex flex-col justify-between group hover:border-primary/40 transition-colors reveal-on-scroll opacity-0 translate-y-10 delay-150">
                                     <div className="flex justify-between items-start mb-6">
-                                        <span className="font-label-caps text-secondary-fixed-dim">Avg API Latency</span>
-                                        <span className="material-symbols-outlined text-primary-fixed-dim">speed</span>
+                                        <span className="font-label-caps text-secondary-fixed-dim">
+                                            Avg API Latency
+                                        </span>
+                                        <span className="material-symbols-outlined text-primary-fixed-dim">
+                                            speed
+                                        </span>
                                     </div>
                                     <div>
-                                        <div className="font-headline-lg text-headline-lg text-inverse-on-surface mb-4">142ms</div>
+                                        <div className="font-headline-lg text-headline-lg text-inverse-on-surface mb-4">
+                                            142ms
+                                        </div>
                                         <div className="h-12 w-full flex items-end gap-1.5">
                                             <div className="w-full h-4 bg-primary/20 rounded-sm"></div>
                                             <div className="w-full h-5 bg-primary/30 rounded-sm"></div>
@@ -1085,11 +1193,17 @@ export default function App() {
                                 {/* KPI 4: Reach */}
                                 <div className="bg-inverse-surface p-8 rounded-xl border border-outline/10 flex flex-col justify-between group hover:border-primary/40 transition-colors reveal-on-scroll opacity-0 translate-y-10 delay-200">
                                     <div className="flex justify-between items-start mb-6">
-                                        <span className="font-label-caps text-secondary-fixed-dim">Active Agents</span>
-                                        <span className="material-symbols-outlined text-primary-fixed-dim">dns</span>
+                                        <span className="font-label-caps text-secondary-fixed-dim">
+                                            Active Agents
+                                        </span>
+                                        <span className="material-symbols-outlined text-primary-fixed-dim">
+                                            dns
+                                        </span>
                                     </div>
                                     <div>
-                                        <div className="font-headline-lg text-headline-lg text-inverse-on-surface mb-4">482</div>
+                                        <div className="font-headline-lg text-headline-lg text-inverse-on-surface mb-4">
+                                            482
+                                        </div>
                                         <div className="h-12 w-full flex items-end gap-1.5">
                                             <div className="w-full h-4 bg-primary/20 rounded-sm"></div>
                                             <div className="w-full h-6 bg-primary/40 rounded-sm"></div>
@@ -1107,31 +1221,69 @@ export default function App() {
                                 <div className="lg:col-span-2 bg-inverse-surface rounded-xl border border-outline/10 overflow-hidden">
                                     <div className="p-8 border-b border-outline/10 flex justify-between items-center">
                                         <div>
-                                            <h3 className="font-headline-md text-headline-md text-inverse-on-surface">Predictive Agent Capacity</h3>
-                                            <p className="font-label-caps text-secondary-fixed-dim mt-1">Weekly Executions (Millions)</p>
+                                            <h3 className="font-headline-md text-headline-md text-inverse-on-surface">
+                                                Predictive Agent Capacity
+                                            </h3>
+                                            <p className="font-label-caps text-secondary-fixed-dim mt-1">
+                                                Weekly Executions (Millions)
+                                            </p>
                                         </div>
                                         <div className="flex gap-2">
                                             <button className="p-2 border border-outline/20 rounded-lg text-inverse-on-surface hover:bg-surface/10 transition-colors cursor-pointer flex items-center justify-center">
-                                                <span className="material-symbols-outlined text-lg">filter_list</span>
+                                                <span className="material-symbols-outlined text-lg">
+                                                    filter_list
+                                                </span>
                                             </button>
                                             <button className="p-2 border border-outline/20 rounded-lg text-inverse-on-surface hover:bg-surface/10 transition-colors cursor-pointer flex items-center justify-center">
-                                                <span className="material-symbols-outlined text-lg">download</span>
+                                                <span className="material-symbols-outlined text-lg">
+                                                    download
+                                                </span>
                                             </button>
                                         </div>
                                     </div>
                                     <div className="p-8 h-[400px] relative">
                                         {/* Visual Placeholder for Complex Chart */}
                                         <div className="absolute inset-x-8 bottom-8 top-16 flex items-end justify-between animate-fade-in">
-                                            <div className="w-8 chart-gradient-gold border-t-2 border-primary h-[40%]" title="40M"></div>
-                                            <div className="w-8 chart-gradient-gold border-t-2 border-primary h-[55%]" title="55M"></div>
-                                            <div className="w-8 chart-gradient-gold border-t-2 border-primary h-[45%]" title="45M"></div>
-                                            <div className="w-8 chart-gradient-gold border-t-2 border-primary h-[70%]" title="70M"></div>
-                                            <div className="w-8 chart-gradient-gold border-t-2 border-primary h-[60%]" title="60M"></div>
-                                            <div className="w-8 chart-gradient-gold border-t-2 border-primary h-[85%]" title="85M"></div>
-                                            <div className="w-8 chart-gradient-gold border-t-2 border-primary h-[75%]" title="75M"></div>
-                                            <div className="w-8 chart-gradient-gold border-t-2 border-primary h-[95%]" title="95M"></div>
-                                            <div className="w-8 chart-gradient-gold border-t-2 border-primary h-[80%]" title="80M"></div>
-                                            <div className="w-8 chart-gradient-gold border-t-2 border-primary h-[90%]" title="90M"></div>
+                                            <div
+                                                className="w-8 chart-gradient-gold border-t-2 border-primary h-[40%]"
+                                                title="40M"
+                                            ></div>
+                                            <div
+                                                className="w-8 chart-gradient-gold border-t-2 border-primary h-[55%]"
+                                                title="55M"
+                                            ></div>
+                                            <div
+                                                className="w-8 chart-gradient-gold border-t-2 border-primary h-[45%]"
+                                                title="45M"
+                                            ></div>
+                                            <div
+                                                className="w-8 chart-gradient-gold border-t-2 border-primary h-[70%]"
+                                                title="70M"
+                                            ></div>
+                                            <div
+                                                className="w-8 chart-gradient-gold border-t-2 border-primary h-[60%]"
+                                                title="60M"
+                                            ></div>
+                                            <div
+                                                className="w-8 chart-gradient-gold border-t-2 border-primary h-[85%]"
+                                                title="85M"
+                                            ></div>
+                                            <div
+                                                className="w-8 chart-gradient-gold border-t-2 border-primary h-[75%]"
+                                                title="75M"
+                                            ></div>
+                                            <div
+                                                className="w-8 chart-gradient-gold border-t-2 border-primary h-[95%]"
+                                                title="95M"
+                                            ></div>
+                                            <div
+                                                className="w-8 chart-gradient-gold border-t-2 border-primary h-[80%]"
+                                                title="80M"
+                                            ></div>
+                                            <div
+                                                className="w-8 chart-gradient-gold border-t-2 border-primary h-[90%]"
+                                                title="90M"
+                                            ></div>
                                         </div>
                                         {/* Grid Lines */}
                                         <div className="absolute inset-x-8 top-16 bottom-8 border-b border-outline/10 flex flex-col justify-between pointer-events-none">
@@ -1147,14 +1299,24 @@ export default function App() {
                                 <div className="space-y-gutter flex flex-col justify-between">
                                     <div className="bg-surface-container border border-outline/10 p-8 rounded-xl flex-1 flex flex-col justify-between">
                                         <div>
-                                            <span className="font-label-caps text-primary mb-4 block">AI Insight</span>
-                                            <h4 className="font-headline-md text-headline-md text-on-surface mb-2">Resource Optimization</h4>
+                                            <span className="font-label-caps text-primary mb-4 block">
+                                                AI Insight
+                                            </span>
+                                            <h4 className="font-headline-md text-headline-md text-on-surface mb-2">
+                                                Resource Optimization
+                                            </h4>
                                             <p className="font-body-md text-on-surface-variant leading-relaxed">
-                                                Current GPU cluster utilization is at 84%. Moving non-critical training tasks to off-peak hours could reduce compute spend by 18.4%.
+                                                Current GPU cluster utilization
+                                                is at 84%. Moving non-critical
+                                                training tasks to off-peak hours
+                                                could reduce compute spend by
+                                                18.4%.
                                             </p>
                                         </div>
                                         <button
-                                            onClick={() => setIsEnquiryOpen(true)}
+                                            onClick={() =>
+                                                setIsEnquiryOpen(true)
+                                            }
                                             className="w-full py-4 border border-outline text-on-surface font-label-caps hover:bg-on-surface hover:text-surface transition-all rounded-lg cursor-pointer mt-6"
                                         >
                                             Apply Optimization
@@ -1162,19 +1324,29 @@ export default function App() {
                                     </div>
                                     <div className="bg-inverse-surface border border-outline/10 p-8 rounded-xl overflow-hidden relative group min-h-[160px] flex flex-col justify-center">
                                         <div className="relative z-10">
-                                            <span className="font-label-caps text-primary-fixed-dim mb-4 block">Security Audit</span>
+                                            <span className="font-label-caps text-primary-fixed-dim mb-4 block">
+                                                Security Audit
+                                            </span>
                                             <div className="flex items-center gap-4">
                                                 <div className="w-12 h-12 rounded-full border border-primary/40 flex items-center justify-center animate-pulse">
-                                                    <span className="material-symbols-outlined text-primary-fixed-dim">security</span>
+                                                    <span className="material-symbols-outlined text-primary-fixed-dim">
+                                                        security
+                                                    </span>
                                                 </div>
                                                 <div>
-                                                    <div className="text-inverse-on-surface font-headline-md">Nominal State</div>
-                                                    <div className="text-secondary-fixed-dim font-label-caps mt-1">All sandboxes isolated</div>
+                                                    <div className="text-inverse-on-surface font-headline-md">
+                                                        Nominal State
+                                                    </div>
+                                                    <div className="text-secondary-fixed-dim font-label-caps mt-1">
+                                                        All sandboxes isolated
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                         <div className="absolute -right-8 -bottom-8 opacity-10 group-hover:opacity-20 transition-opacity">
-                                            <span className="material-symbols-outlined text-[120px] text-primary">gshield</span>
+                                            <span className="material-symbols-outlined text-[120px] text-primary">
+                                                gshield
+                                            </span>
                                         </div>
                                     </div>
                                 </div>
@@ -1183,9 +1355,15 @@ export default function App() {
                             {/* Bento Grid Bottom */}
                             <section className="mt-gutter grid grid-cols-1 md:grid-cols-4 gap-gutter reveal-on-scroll opacity-0 translate-y-10">
                                 <div className="md:col-span-1 h-64 bg-surface-container rounded-xl border border-outline/10 p-6 flex flex-col justify-center items-center text-center group hover:border-primary/40 transition-colors">
-                                    <span className="material-symbols-outlined text-4xl text-primary mb-4 transition-transform duration-500 group-hover:scale-110">savings</span>
-                                    <div className="font-label-caps text-on-surface-variant mb-1">Compute Credits Saved</div>
-                                    <div className="font-headline-lg text-headline-lg text-on-surface">₹12.4L</div>
+                                    <span className="material-symbols-outlined text-4xl text-primary mb-4 transition-transform duration-500 group-hover:scale-110">
+                                        savings
+                                    </span>
+                                    <div className="font-label-caps text-on-surface-variant mb-1">
+                                        Compute Credits Saved
+                                    </div>
+                                    <div className="font-headline-lg text-headline-lg text-on-surface">
+                                        ₹12.4L
+                                    </div>
                                 </div>
                                 <div className="md:col-span-3 h-64 relative overflow-hidden rounded-xl border border-outline/10 group">
                                     <img
@@ -1194,9 +1372,14 @@ export default function App() {
                                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsy18l9hmvFv93nISJ98js7InSyG3pPrCqnKVLtxA-bVjY-RmaZ_LBpTwl1NSS7KLfubYZNOR7jQQ-5w_q7W7U4TUbG5Puxmkk0pbM-Te-_rLDDWAXnxEGvq8E3RlX58NMOc_ctPaI7Gi3-5zCkeXFI6m-8TTu1v3_r87l0Nch633b41yNg8Bw2ikOQ3X7LBXQskc96ELQt7fmucGXfBGU7XinolZG7okuh5NOQqdAETVfQSmAEVbwhjhxKZjvDGUy5JJzCHDrQro"
                                     />
                                     <div className="absolute inset-0 bg-gradient-to-t from-inverse-surface/95 via-inverse-surface/40 to-transparent p-8 flex flex-col justify-end">
-                                        <h3 className="font-headline-md text-headline-md text-inverse-on-surface mb-2">Global Agent Deployments</h3>
+                                        <h3 className="font-headline-md text-headline-md text-inverse-on-surface mb-2">
+                                            Global Agent Deployments
+                                        </h3>
                                         <p className="font-body-md text-secondary-fixed-dim max-w-lg leading-relaxed">
-                                            Monitoring 142 active agent runtimes with sub-millisecond network precision across 4 redundant cloud regions.
+                                            Monitoring 142 active agent runtimes
+                                            with sub-millisecond network
+                                            precision across 4 redundant cloud
+                                            regions.
                                         </p>
                                     </div>
                                 </div>
@@ -1278,11 +1461,21 @@ export default function App() {
                                                 e.preventDefault();
                                                 setActiveTab("Solutions");
                                                 setTimeout(() => {
-                                                    const el = document.getElementById("intelligence");
+                                                    const el =
+                                                        document.getElementById(
+                                                            "intelligence",
+                                                        );
                                                     if (el) {
                                                         const yOffset = -80;
-                                                        const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-                                                        window.scrollTo({ top: y, behavior: "smooth" });
+                                                        const y =
+                                                            el.getBoundingClientRect()
+                                                                .top +
+                                                            window.pageYOffset +
+                                                            yOffset;
+                                                        window.scrollTo({
+                                                            top: y,
+                                                            behavior: "smooth",
+                                                        });
                                                     }
                                                 }, 100);
                                             }}
@@ -1340,11 +1533,21 @@ export default function App() {
                                                 e.preventDefault();
                                                 setActiveTab("Solutions");
                                                 setTimeout(() => {
-                                                    const el = document.getElementById("careers");
+                                                    const el =
+                                                        document.getElementById(
+                                                            "careers",
+                                                        );
                                                     if (el) {
                                                         const yOffset = -80;
-                                                        const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-                                                        window.scrollTo({ top: y, behavior: "smooth" });
+                                                        const y =
+                                                            el.getBoundingClientRect()
+                                                                .top +
+                                                            window.pageYOffset +
+                                                            yOffset;
+                                                        window.scrollTo({
+                                                            top: y,
+                                                            behavior: "smooth",
+                                                        });
                                                     }
                                                 }, 100);
                                             }}
@@ -1359,7 +1562,7 @@ export default function App() {
 
                     <div className="pt-12 border-t border-outline-variant/15 flex flex-col md:flex-row justify-between items-center gap-6">
                         <p className="font-body-md text-on-secondary-fixed-variant/60 text-sm">
-                            © 2024 Zilios Intelligence. All rights reserved.
+                            © 2026 Zilios Intelligence. All rights reserved.
                         </p>
                         <div className="flex gap-6">
                             <a
