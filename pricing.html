@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<!--head-->
+<link rel="stylesheet" href="/src/styles/foundations.css">
+<link rel="stylesheet" href="/src/styles/rooms.css">
+<link rel="stylesheet" href="/src/styles/pricing.css">
+<script type="module" src="/src/page.ts"></script>
+</head>
+<body>
+<!--header-->
+<main id="main">
+  <section class="entrance">
+    <div class="entrance-say">
+      <h1>Pay by the person.</h1>
+      <p class="lead">Take the modules you need, for the people who use them. You pay in rupees, by the month or by the year.</p>
+    </div>
+    <!--plan:pricing-->
+  </section>
+
+    <section class="room" id="order">
+      <div class="two">
+        <h2 class="fact">Not everybody needs every key.</h2>
+        <p class="lead">Two people may do the books while thirty use the calendar. Count each module on its own.</p>
+      </div>
+      <div class="order" data-demo="order">
+        <div class="pick">
+          <ul>
+            <li data-module="accounts" class="on"><label class="check"><input type="checkbox" checked><span><b>Accounts</b><small>Invoices, GST, stock, bank, reports</small></span></label><span class="count"><button type="button" data-by="-1" aria-label="One person fewer for Accounts"><svg class="i"><use href="#i-minus"/></svg></button><input type="number" min="1" max="999" value="2" inputmode="numeric" aria-label="People using Accounts"><button type="button" data-by="1" aria-label="One person more for Accounts"><svg class="i"><use href="#i-plus"/></svg></button></span></li>
+            <li data-module="tracker" class="on"><label class="check"><input type="checkbox" checked><span><b>Tracker</b><small>Tasks, projects, sprints, notes</small></span></label><span class="count"><button type="button" data-by="-1" aria-label="One person fewer for Tracker"><svg class="i"><use href="#i-minus"/></svg></button><input type="number" min="1" max="999" value="12" inputmode="numeric" aria-label="People using Tracker"><button type="button" data-by="1" aria-label="One person more for Tracker"><svg class="i"><use href="#i-plus"/></svg></button></span></li>
+            <li data-module="workspace" class="on"><label class="check"><input type="checkbox" checked><span><b>Workspace</b><small>Calendar, chat, mail, files, calls</small></span></label><span class="count"><button type="button" data-by="-1" aria-label="One person fewer for Workspace"><svg class="i"><use href="#i-minus"/></svg></button><input type="number" min="1" max="999" value="30" inputmode="numeric" aria-label="People using Workspace"><button type="button" data-by="1" aria-label="One person more for Workspace"><svg class="i"><use href="#i-plus"/></svg></button></span></li>
+            <li data-module="people"><label class="check"><input type="checkbox"><span><b>People</b><small>Attendance, leave, payroll, hiring</small></span></label><span class="count"><button type="button" data-by="-1" aria-label="One person fewer for People"><svg class="i"><use href="#i-minus"/></svg></button><input type="number" min="1" max="999" value="30" inputmode="numeric" aria-label="People using People"><button type="button" data-by="1" aria-label="One person more for People"><svg class="i"><use href="#i-plus"/></svg></button></span></li>
+            <li data-module="zi"><label class="check"><input type="checkbox"><span><b>ZI</b><small>The assistant, drafts and scanning</small></span></label><span class="count"><button type="button" data-by="-1" aria-label="One person fewer for ZI"><svg class="i"><use href="#i-minus"/></svg></button><input type="number" min="1" max="999" value="5" inputmode="numeric" aria-label="People using ZI"><button type="button" data-by="1" aria-label="One person more for ZI"><svg class="i"><use href="#i-plus"/></svg></button></span></li>
+          </ul>
+          <div class="pick-how">
+            <fieldset class="fieldset"><legend>Plan</legend>
+              <label class="check"><input type="radio" name="tier" value="starter">Starter</label>
+              <label class="check"><input type="radio" name="tier" value="team" checked>Team</label>
+              <label class="check"><input type="radio" name="tier" value="business">Business</label>
+            </fieldset>
+            <fieldset class="fieldset"><legend>Billed</legend>
+              <label class="check"><input type="radio" name="bill" value="monthly" checked>By the month</label>
+              <label class="check"><input type="radio" name="bill" value="yearly">By the year</label>
+            </fieldset>
+          </div>
+        </div>
+        <div class="bill" aria-live="polite">
+          <h3>Your order</h3>
+          <ul class="order-list"><li class="in-accounts"><b>Accounts</b><span>2 people</span></li><li class="in-tracker"><b>Tracker</b><span>12 people</span></li><li class="in-workspace"><b>Workspace</b><span>30 people</span></li></ul>
+          <p class="order-total">44 seats on Team, billed by the month.</p>
+          <a class="btn btn-ink order-go" href="/walkthrough">Ask for the price</a>
+        </div>
+      </div>
+      <p class="aside">There is no price list on this page yet. Take your order to the walkthrough form and we answer with the price for it.</p>
+    </section>
+
+    <section class="room in-tracker">
+      <div class="two">
+        <h2 class="fact">What the plan changes in Tracker.</h2>
+        <p class="lead">This is where the three plans differ most today. For the other modules, ask us what changes before you choose.</p>
+      </div>
+      <div class="plans" tabindex="0" role="region" aria-label="Plans compared">
+        <table>
+          <thead><tr><td></td><th scope="col">Starter</th><th scope="col">Team</th><th scope="col">Business</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">People on one task</th><td>1</td><td>No limit</td><td>No limit</td></tr>
+            <tr><th scope="row">Saved views</th><td>3, your own</td><td>Shared and pinned</td><td>Shared and pinned</td></tr>
+            <tr><th scope="row">Milestones, sprints, epics, blocking links</th><td class="no">No</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Recurring tasks</th><td class="no">No</td><td>10 series</td><td>No limit</td></tr>
+            <tr><th scope="row">Templates</th><td class="no">No</td><td>20</td><td>No limit</td></tr>
+            <tr><th scope="row">Files on tasks</th><td class="no">No</td><td>10 GB</td><td>100 GB</td></tr>
+            <tr><th scope="row">Workload</th><td class="no">No</td><td>One person at a time</td><td>The whole team</td></tr>
+            <tr><th scope="row">Escalation, scheduled reports, public links</th><td class="no">No</td><td class="no">No</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="aside">These are the limits as they are set today. We confirm them with your price.</p>
+    </section>
+
+    <section class="room outside">
+      <h2 class="fact">Before you ask.</h2>
+      <dl class="qa">
+        <div><dt>Is there a free trial?</dt><dd>Not at the moment, and you cannot sign up on your own. We show you Zef with your kind of work in it first.</dd></div>
+        <div><dt>Do I need all five?</dt><dd>No. Accounts, Tracker, Workspace and People each work by themselves. ZI needs the module it helps with, and scanning a bill needs Accounts and Workspace.</dd></div>
+        <div><dt>Is AI included?</dt><dd>ZI is its own module and runs on credits. We top them up for you. You cannot buy them inside Zef.</dd></div>
+        <div><dt>Does the accountant need a seat?</dt><dd>Anyone who signs in to work in the books uses one. Ask us if yours only looks in once a quarter.</dd></div>
+      </dl>
+    </section>
+
+  <section class="exit">
+    <p>Start with one module. The others are next door.</p>
+    <a class="btn btn-ink btn-big" href="/walkthrough">Book a walkthrough</a>
+  </section>
+</main>
+<!--footer-->
+</body>
+</html>

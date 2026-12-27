@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<!--head-->
+<link rel="stylesheet" href="/src/styles/foundations.css">
+<link rel="stylesheet" href="/src/styles/rooms.css">
+<link rel="stylesheet" href="/src/styles/security.css">
+<script type="module" src="/src/page.ts"></script>
+</head>
+<body>
+<!--header-->
+<main id="main">
+  <section class="entrance">
+    <div class="entrance-say">
+      <h1>Who has the keys?</h1>
+      <p class="lead">What Zef does to look after your account and your data, in plain words, and what it does not do yet.</p>
+    </div>
+    <!--plan:security-->
+  </section>
+
+    <section class="room vault">
+      <h2 class="fact">What is locked, and how.</h2>
+      <ul class="keys">
+        <li><h3>Your password</h3><p>Stored as a bcrypt hash, so nobody can read it back. Wrong tries slow down and then lock. Reset links work once.</p></li>
+        <li><h3>Your sign-in</h3><p>Kept in a cookie that scripts on the page cannot read, and renewed as you work. It ends after 7 idle days, and after 30 days at the latest.</p></li>
+        <li><h3>Changing the lock</h3><p>A new password ends your sign-ins on your other devices. Tokens keep working until you revoke them.</p></li>
+        <li><h3>Your mailbox</h3><p>If you connect a mailbox by IMAP, its password is encrypted with AES-256-GCM before it is stored.</p></li>
+        <li><h3>Tokens for other tools</h3><p>Shown once, stored as a hash, with an expiry date you choose. You can revoke one at any time.</p></li>
+        <li><h3>Separate rooms</h3><p>Accounts, people, mail, messages, files and tasks each keep their own database. Your browser reaches Zef over HTTPS.</p></li>
+        <li><h3>Files in chat</h3><p>Scanned before they are stored, and refused if the scan fails. Programs are not accepted.</p></li>
+        <li><h3>Your devices</h3><p>A list of the ones linked to your account, with the last time each was used. Disconnect any you do not know.</p></li>
+      </ul>
+    </section>
+
+    <section class="room">
+      <div class="two">
+        <h2 class="fact">Decide who gets which key.</h2>
+        <div>
+          <p class="lead">Start from five built-in roles or make your own across twelve areas of the product, for the whole organisation or for one team.</p>
+          <p>Somebody who needs more asks for it in Zef, for a role or for a single permission, and says why. The person who approves sees exactly what they would be handing over, and cannot give away more than they have.</p>
+          <p>Zef points out people with no role, requests nobody has answered and tokens nobody uses.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="room outside">
+      <h2 class="fact">What is not there yet.</h2>
+      <p class="lead">If one of these decides it for you, it is better to know now.</p>
+      <dl class="qa">
+        <div><dt>Two-factor and single sign-on</dt><dd>Neither exists yet. You sign in with an email address and a password.</dd></div>
+        <div><dt>Certificates</dt><dd>We hold no security certification that we could show you.</dd></div>
+        <div><dt>Role limits everywhere</dt><dd>We are switching these on module by module. Ask which ones are enforced before you count on a role to keep somebody out.</dd></div>
+        <div><dt>A full audit log</dt><dd>Access requests and task changes keep a history. There is no single log of everything everybody did.</dd></div>
+        <div><dt>Limited tokens</dt><dd>A token opens everything its owner can open. There are no read-only ones.</dd></div>
+        <div><dt>HR documents</dt><dd>An uploaded document gets a view-only link that works for anyone who has it. Treat that link like the document.</dd></div>
+        <div><dt>File passwords</dt><dd>A password on a file in Drive controls who can open it in Zef. It does not encrypt the file.</dd></div>
+        <div><dt>AI</dt><dd>What you ask ZI goes to Google’s Gemini models and to a small outside model that sorts requests. If that is not acceptable, leave the ZI module out.</dd></div>
+        <div><dt>Where the data is</dt><dd>Ask us at the walkthrough, and we will tell you where your data would be kept before you sign anything.</dd></div>
+      </dl>
+    </section>
+
+  <section class="exit">
+    <p>Send us your security questions before the walkthrough.</p>
+    <a class="btn btn-ink btn-big" href="/walkthrough">Book a walkthrough</a>
+  </section>
+</main>
+<!--footer-->
+</body>
+</html>

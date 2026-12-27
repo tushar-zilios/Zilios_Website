@@ -1,17 +1,411 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Zilios - Premium Website Design</title>
-    <!-- Fonts & Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
-  </head>
-  <body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container">
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<html lang="en-IN">
+<head>
+<!--head-->
+<link rel="stylesheet" href="/src/styles/foundations.css">
+<link rel="stylesheet" href="/src/styles/plan.css">
+<link rel="stylesheet" href="/src/styles/rooms.css">
+<link rel="stylesheet" href="/src/styles/app.css">
+<link rel="stylesheet" href="/src/styles/zi.css">
+<link rel="stylesheet" href="/src/styles/home.css">
+<script type="module" src="/src/home.ts"></script>
+</head>
+<body class="home">
+<!--header-->
+<main id="main">
+
+  <!-- the plan: every module is a room, every link between them a door -->
+  <section class="building" data-in="hall">
+    <div class="hall">
+      <h1>The whole business, under one roof.</h1>
+      <p class="lead">Zef is one app for running a business. What you enter in one room is already there in the others.</p>
+      <p><a class="btn btn-ink btn-big" href="/walkthrough">Book a walkthrough</a></p>
+      <p class="hall-end" aria-live="polite">Press a button in any room and follow it through the doors.</p>
+      <i class="gap-street gap"></i>
+    </div>
+    <div class="way"></div>
+
+    <div class="unit unit-accounts in-accounts" data-unit="accounts">
+      <a href="/accounts">Accounts</a>
+      <p>Invoices, GST, stock, bank</p>
+      <!--plan:home-accounts-->
+      <button class="act" type="button" data-act="sell" data-from aria-pressed="false">Post an invoice</button>
+      <i class="gap gap-down" style="--at:58%"></i><i class="gap gap-side"></i>
+    </div>
+    <div class="unit unit-godown" data-unit="godown">
+      <p>Godown</p>
+      <p><span data-left>40</span> chairs</p>
+      <!--plan:home-godown-->
+    </div>
+    <div class="unit unit-tracker in-tracker" data-unit="tracker">
+      <a href="/tracker">Tracker</a>
+      <p>Tasks, projects, sprints, notes</p>
+      <!--plan:home-tracker-->
+      <button class="act" type="button" data-act="close" data-from aria-pressed="false">Close a task</button>
+      <i class="gap gap-down" style="--at:calc(100% - 155px * var(--s) - var(--d) / 2)"></i>
+    </div>
+    <div class="unit unit-people in-people" data-unit="people">
+      <a href="/people">People</a>
+      <p>Attendance, leave, payroll</p>
+      <!--plan:home-people-->
+      <button class="act" type="button" data-act="leave" data-from aria-pressed="false">Approve leave</button>
+      <i class="gap gap-up"></i>
+    </div>
+    <div class="unit unit-space in-workspace" data-unit="workspace">
+      <a href="/workspace">Workspace</a>
+      <p>Calendar, chat, mail, files</p>
+      <!--plan:home-workspace-->
+      <button class="act" type="button" data-act="word" data-from aria-pressed="false">Type “meeting”</button>
+      <i class="gap gap-up"></i>
+    </div>
+    <div class="unit unit-zi in-zi" data-unit="zi">
+      <a href="/zi">ZI</a>
+      <p>The assistant</p>
+      <!--plan:home-zi-->
+      <button class="act" type="button" data-act="ask" data-from aria-pressed="false">Ask for a task</button>
+      <i class="gap gap-up"></i>
+    </div>
+    <svg class="route" aria-hidden="true" focusable="false"></svg>
+  </section>
+
+    <section class="room" data-in="hall">
+      <h2 class="fact">At 9:00 Asha opened one tab.</h2>
+      <div class="two">
+        <p class="lead">The dashboard says good morning, and one line under it says what needs Asha: a task that is late, a customer who owes money, bills that fall due this week. Asha chose what sits below it.</p>
+        <p>Behind it are the accounts, the task list, the calendar, the mailbox, the files and the payroll. They were built as one product, so the invoice knows the project, the calendar knows about leave, and nobody types the same thing twice.</p>
+      </div>
+        <div class="win dash" role="img" aria-label="The Zef dashboard at nine in the morning. It greets Asha, says that three tasks are due today and nothing is overdue, and lists the tasks that need Asha, today's agenda, who is out and how the sprint is going.">
+          <div class="dash-side">
+            <p class="dash-org"><b>N</b>Northwind Studio</p>
+            <p class="dash-group">Overview</p>
+            <ul>
+              <li class="on"><svg class="i"><use href="#i-home"/></svg>Dashboard</li>
+              <li><svg class="i"><use href="#i-org"/></svg>Organization</li>
+              <li><svg class="i"><use href="#i-projects"/></svg>Projects</li>
+            </ul>
+            <p class="dash-group">Work</p>
+            <ul>
+              <li><svg class="i"><use href="#i-workspace"/></svg>Workspace</li>
+              <li><svg class="i"><use href="#i-tracker"/></svg>Tracker</li>
+              <li><svg class="i"><use href="#i-notes"/></svg>Notes</li>
+            </ul>
+            <p class="dash-group">Business</p>
+            <ul>
+              <li><svg class="i"><use href="#i-accountant"/></svg>Accountant</li>
+              <li><svg class="i"><use href="#i-people"/></svg>HRMS</li>
+              <li><svg class="i"><use href="#i-doc"/></svg>Zoc</li>
+              <li><svg class="i"><use href="#i-me"/></svg>My Space</li>
+            </ul>
+            <p class="dash-group">Intelligence</p>
+            <ul>
+              <li><svg class="i"><use href="#i-zi"/></svg>ZI</li>
+            </ul>
+          </div>
+          <div class="dash-main">
+            <div class="dash-top">
+              <span class="dash-search"><svg class="i"><use href="#i-search"/></svg>Search tasks, projects, ledgers, invoices...<kbd>Ctrl /</kbd></span>
+              <svg class="i"><use href="#i-bell"/></svg>
+              <span class="face f-asha">A</span>
+            </div>
+            <div class="dash-hello">
+              <div>
+                <p class="dash-date">Monday, 4 January, 9:00 AM</p>
+                <p class="dash-hi">Good morning, <b>Asha</b></p>
+                <p class="dash-status"><b>3 on today’s list</b> and nothing overdue. Easy pace, finish them early.</p>
+              </div>
+              <svg class="dash-scene" viewBox="0 0 280 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ec5ff"/><stop offset="1" stop-color="#ffe9c2"/></linearGradient></defs>
+                <rect width="280" height="128" fill="url(#sky)"/><circle cx="196" cy="70" r="19" fill="#ffd166"/>
+                <path d="M0 96c40-26 78-22 118-6s92 14 162-16v54H0z" fill="#9ccc9a"/><path d="M0 112c54-22 104-10 150-4s88 0 130-14v34H0z" fill="#6fae78"/>
+              </svg>
+            </div>
+            <div class="dash-grid">
+              <div class="card">
+                <b class="card-name">Needs My Action</b>
+                <ul class="rows">
+                  <li><i class="dot review"></i>Confirm the fabric with Kaveri<span>Today</span></li>
+                  <li><i class="dot ongoing"></i>Order castors from Meridian<span>Today</span></li>
+                  <li><i class="dot pending"></i>Send Harbour Cafe the layout<span>Today</span></li>
+                </ul>
+              </div>
+              <div class="card">
+                <b class="card-name">Today’s Agenda</b>
+                <ul class="rows">
+                  <li><time>9:15</time>Stand-up<span>Pod</span></li>
+                  <li><time>12:00</time>Fabric samples arrive<span></span></li>
+                  <li><time>4:30</time>Call with Harbour Cafe<span>Pod</span></li>
+                </ul>
+              </div>
+              <div class="card">
+                <b class="card-name">Team Out &amp; Holidays</b>
+                <ul class="rows">
+                  <li><span class="face f-ben">B</span>Ben<span>Working from home</span></li>
+                  <li><svg class="i"><use href="#i-calendar"/></svg>Republic Day<span>26 January</span></li>
+                </ul>
+              </div>
+              <div class="card">
+                <b class="card-name">Sprint Progress</b>
+                <div class="sprint"><span class="ring" style="--p:58">58%</span><p>January fit-outs<span>7 of 12 tasks done, 5 days left</span></p></div>
+              </div>
+              <div class="card tall">
+                <b class="card-name">Project P&amp;L Ranking</b>
+                <ul class="rows">
+                  <li>Kaveri office fit-out<span>₹30,000</span></li>
+                  <li>Harbour Cafe seating<span>₹20,000</span></li>
+                </ul>
+              </div>
+              <div class="card tall">
+                <b class="card-name">Recent Notes</b>
+                <ul class="rows">
+                  <li><svg class="i"><use href="#i-notes"/></svg>Fabric options for Kaveri<span>Yesterday</span></li>
+                  <li><svg class="i"><use href="#i-notes"/></svg>Harbour Cafe, first visit<span>Saturday</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+    </section>
+
+    <section class="room in-accounts" id="sale" data-in="accounts">
+      <span class="by face f-kabir" aria-hidden="true">K</span>
+      <h2 class="fact">At 10:42 Kabir sold
+        <span class="stepper" role="group" aria-label="Number of chairs"><button type="button" data-step="-1" aria-label="One chair fewer"><svg class="i"><use href="#i-minus"/></svg></button><output class="live" data-sale="qty">2</output><button type="button" data-step="1" aria-label="One chair more"><svg class="i"><use href="#i-plus"/></svg></button></span>
+        Ergo <span data-sale="chairs">Chairs</span> to
+        <span class="swap" role="group" aria-label="Customer"><button type="button" data-customer="kaveri" aria-pressed="true">Kaveri Interiors</button> <button type="button" data-customer="harbour" aria-pressed="false">Harbour Cafe</button></span>
+      </h2>
+      <p class="lead">Kabir posted one invoice. Change the number or the customer, and see everywhere else it went.</p>
+      <div class="sale">
+        <div class="paper" aria-label="The invoice Kabir typed">
+          <div class="paper-top"><b>Tax invoice</b><span>NS/26-27/0148</span></div>
+          <div class="paper-meta">
+            <p>Northwind Studio Pvt Ltd<br>Bengaluru, Karnataka</p>
+            <p>Billed to<br><b data-sale="name">Kaveri Interiors</b><br><span data-sale="place">Bengaluru, Karnataka</span></p>
+          </div>
+          <table>
+            <thead><tr><th scope="col">Item</th><th scope="col">Qty</th><th scope="col">Rate</th><th scope="col">Amount</th></tr></thead>
+            <tbody>
+              <tr><td>Ergo Chair<small>HSN 9401</small></td><td data-sale="qty">2</td><td>5,000</td><td data-sale="taxable">10,000</td></tr>
+              <tr class="t" data-tax="split"><td>CGST 9%</td><td></td><td></td><td data-sale="cgst">900</td></tr>
+              <tr class="t" data-tax="split"><td>SGST 9%</td><td></td><td></td><td data-sale="sgst">900</td></tr>
+              <tr class="t" data-tax="igst" hidden><td>IGST 18%</td><td></td><td></td><td data-sale="igst">0</td></tr>
+            </tbody>
+            <tfoot><tr><td>Total</td><td></td><td></td><td data-sale="total">₹11,800</td></tr></tfoot>
+          </table>
+          <p class="paper-foot">Due on 19 January 2027</p>
+        </div>
+        <div class="store">
+          <p><b>Main Warehouse</b><span><span class="live" data-sale="left">38</span> of 40 Ergo Chairs left</span></p>
+          <!--plan:godown-40-->
+        </div>
+        <div class="copy" aria-live="polite">
+          <h3>Nobody typed this.</h3>
+          <dl>
+            <div><dt><span data-sale="name">Kaveri Interiors</span> owes</dt><dd class="live" data-sale="total">₹11,800</dd></div>
+            <div data-tax="split"><dt>CGST and SGST, because both are in Karnataka</dt><dd><span class="live" data-sale="cgstR">₹900</span> each</dd></div>
+            <div data-tax="igst" hidden><dt>IGST, because Harbour Cafe is in Goa</dt><dd class="live" data-sale="igstR">₹1,800</dd></div>
+            <div><dt>Added to January’s GSTR-1 working</dt><dd class="live" data-sale="taxableR">₹10,000</dd></div>
+            <div><dt>Trial balance, each side</dt><dd class="live" data-sale="trial">₹7,76,800</dd></div>
+          </dl>
+        </div>
+        <div class="copy" aria-live="polite">
+          <h3>Or this.</h3>
+          <dl>
+            <div><dt>Value of all stock</dt><dd class="live" data-sale="stock">₹2,12,000</dd></div>
+            <div><dt>Fit-out project, income added</dt><dd class="live" data-sale="taxableR">₹10,000</dd></div>
+            <div><dt>Profit on the sale</dt><dd class="live" data-sale="profit">₹2,000</dd></div>
+          </dl>
+        </div>
+      </div>
+      <p class="aside">All of it is saved together or not at all. If the godown does not hold enough chairs, Zef refuses the invoice.</p>
+    </section>
+
+    <section class="room on in-accounts" id="keys" data-in="accounts">
+      <div class="two">
+        <h2 class="fact">Kabir never touched the mouse.</h2>
+        <p class="lead">Hold Shift and press a letter to go anywhere in the accounts. 23 of the 24 sections have one. Point at a key, or click the keyboard and use your own.</p>
+      </div>
+      <div class="keyboard" tabindex="0" role="application" aria-label="A keyboard showing which accounting section each letter opens. Press a letter to hear its section, Escape to leave." aria-describedby="keysay">
+        <div class="deck"></div>
+        <p class="keysay" id="keysay" aria-live="polite"><b>S</b><span><strong>Sales</strong>Invoices, recurring invoices, sales orders, returns and approvals</span></p>
+      </div>
+      <dl class="combos">
+        <div><dt><kbd>F8</kbd></dt><dd>opens Sales mode, a full-screen counter. Pick or scan an item, press Enter through the fields, take the money and print.</dd></div>
+        <div><dt><kbd>F4</kbd> to <kbd>F9</kbd></dt><dd>choose the type on a voucher screen: contra, payment, receipt, journal, sales, purchase. Tally users already know them.</dd></div>
+        <div><dt><kbd>Alt</kbd><kbd>Enter</kbd></dt><dd>posts the invoice.</dd></div>
+      </dl>
+    </section>
+
+    <section class="room in-tracker" id="tasks" data-in="tracker">
+      <span class="by face f-asha" aria-hidden="true">A</span>
+      <h2 class="fact">At 11:30 everyone looked at the same six tasks their own way.</h2>
+      <div class="views-bar">
+        <div class="tabs" role="tablist" aria-label="Task views">
+          <button role="tab" type="button" data-view="list" aria-selected="true">List</button>
+          <button role="tab" type="button" data-view="gantt" aria-selected="false" tabindex="-1">Gantt</button>
+          <button role="tab" type="button" data-view="kanban" aria-selected="false" tabindex="-1">Kanban</button>
+          <button role="tab" type="button" data-view="calendar" aria-selected="false" tabindex="-1">Calendar</button>
+          <button role="tab" type="button" data-view="split" aria-selected="false" tabindex="-1">Split</button>
+        </div>
+        <p class="views-say" aria-live="polite">Asha reads the list.</p>
+      </div>
+      <div class="win tasks" data-view="list" role="tabpanel" aria-label="Six tasks for the Kaveri office fit-out"></div>
+      <p class="aside">In Zef, Alt+1 to Alt+5 switch the view. The task that waits for another turns to Blocked by itself, and comes back when the one before it is closed.</p>
+    </section>
+
+    <section class="room in-workspace" id="chat" data-in="workspace">
+      <span class="by face f-ben" aria-hidden="true">B</span>
+      <div class="sidebyside">
+        <div>
+          <h2 class="fact">At 1:15 Ben typed a sentence and it became a meeting.</h2>
+          <p class="lead">You choose the words that matter to your team. When one turns up in a message you are writing, Zef marks it, reads the day and the time from your sentence, and offers to make the event or the task.</p>
+          <p>The event goes on the calendar of everyone Ben picked. Send an invitation from the calendar as well, and each person can answer Yes, Maybe or No in their messages.</p>
+        </div>
+        <div class="chatside">
+        <div class="win chat" aria-label="A Zef group chat">
+          <div class="chat-top"><span class="face f-group">K</span><p><b>Kaveri fit-out</b><span>4 members</span></p><svg class="i"><use href="#i-phone"/></svg><svg class="i"><use href="#i-pod"/></svg></div>
+          <div class="chat-log">
+            <div class="msg"><span class="face f-asha">A</span><div class="poll"><p>Which fabric do we show Kaveri?</p><span style="--v:75%">Green<b>3</b></span><span style="--v:25%">Rust<b>1</b></span></div></div>
+            <div class="msg"><span class="face f-asha">A</span><p>Green it is. They have said yes. Nice work, everyone.</p></div>
+            <div class="msg"><span class="face f-meera">M</span><div class="taskcard"><p><span>#214</span>Cut the seat covers</p><span class="pill blocked">Blocked</span></div></div>
+            <div class="msg"><span class="face f-kabir">K</span><p>Castors are on the way from Meridian.</p></div>
+          </div>
+          <div class="composer">
+            <p class="typed">Let’s do a site <button type="button" class="keyword" aria-expanded="false" aria-controls="quick">meeting</button> at Kaveri on Thursday at 4pm</p>
+            <span class="send">Send</span>
+            <form class="quick" id="quick" hidden>
+              <label>New event<input name="title" value="Site meeting at Kaveri" maxlength="60"></label>
+              <div class="quick-row"><span>Thu, 7 Jan</span><span>4:00 PM</span><span>5:00 PM</span></div>
+              <p class="quick-row"><span>Invite: Asha, Kabir, Meera</span></p>
+              <button class="btn btn-gold" type="submit">Create Event</button>
+            </form>
+          </div>
+        </div>
+        <div class="made" tabindex="-1" hidden>
+          <div class="tile"><b>7</b>Jan</div>
+          <div><p class="what">Site meeting at Kaveri</p><p class="when">Thursday, 4:00 to 5:00 PM</p><p class="who">Now on the calendars of Ben, Asha, Kabir and Meera</p></div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="room in-people" id="leave" data-in="people">
+      <span class="by face f-meera" aria-hidden="true">M</span>
+      <h2 class="fact">At 3:20 Asha approved Meera’s leave, and Ben’s meeting heard about it.</h2>
+      <div class="leave">
+        <div class="win request">
+          <div class="req-top"><span class="face f-meera">M</span><p><b>Meera</b><span>Production, Bengaluru</span></p><span class="pill pending" data-leave="pill">Pending</span></div>
+          <dl><div><dt>Leave</dt><dd>Casual, 2 days</dd></div><div><dt>Dates</dt><dd>Thu 7 and Fri 8 January</dd></div><div><dt>Balance after</dt><dd>10 of 12 days</dd></div></dl>
+          <div class="req-do"><button type="button" class="btn btn-gold" data-leave="approve">Approve</button><button type="button" class="btn btn-line" data-leave="undo" hidden>Undo</button></div>
+        </div>
+        <ol class="ripples" aria-live="polite">
+          <li><b>Ben, who called the meeting</b><p class="yet">Nothing yet. The meeting is on for Thursday at 4:00.</p><p class="note"><svg class="i"><use href="#i-bell"/></svg><span>Meera is on approved leave (7 to 8 January) during “<span data-meeting>Site meeting at Kaveri</span>” (Thu 7 Jan, 4:00 PM). Suggested new time: Mon 11 Jan, 4:00 PM.</span></p></li>
+          <li><b>The team calendar</b><div class="week" aria-label="Week of 4 January"><span>Mon<b>4</b></span><span>Tue<b>5</b></span><span>Wed<b>6</b></span><span>Thu<b>7</b></span><span>Fri<b>8</b></span><i class="bar-leave">Meera on leave</i><i class="bar-meet">4:00 <span data-meeting>Site meeting at Kaveri</span></i></div></li>
+          <li><b>The workload table</b><p class="yet">Meera has no leave this week.</p><p class="load"><span class="face f-meera">M</span>Meera<span class="pill away">On leave</span><span class="muted">so whoever hands out Thursday’s work can see it</span></p></li>
+          <li><b>January’s payroll</b><p>Casual leave is paid, so nothing changes. Had it been unpaid, two days would come off the payslip.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="room in-accounts" id="bank" data-in="accounts">
+      <span class="by face f-kabir" aria-hidden="true">K</span>
+      <div class="sidebyside flip">
+        <div class="win recon">
+          <div class="recon-top">
+            <span class="ring" style="--p:0" data-bank="ring">0/5</span>
+            <dl><div><dt>Book balance</dt><dd>₹3,04,000</dd></div><div><dt>Bank balance</dt><dd>₹3,04,000</dd></div><div><dt>Lines to explain</dt><dd data-bank="left">5</dd></div></dl>
+          </div>
+          <ul class="lines"></ul>
+          <div class="recon-foot"><p data-bank="say">Needs reconciling</p><button type="button" class="btn btn-gold" data-bank="all">Confirm 5 suggested</button></div>
+        </div>
+        <div>
+          <h2 class="fact">At 5:10 the bank statement came in, and every line had an answer.</h2>
+          <p class="lead">Upload the file your bank gives you: CSV, Excel, OFX or QFX. Zef compares each line with what you have posted and suggests the entry it belongs to.</p>
+          <p>A person has the last word. Enter confirms one line, Shift+Enter confirms every suggestion.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="room" id="books" data-in="accounts">
+      <h2 class="fact">At 6:05 there was nothing left to close.</h2>
+      <p class="lead">Reports in Zef add up the entries when you open them, so there is nothing to run first. The figures in gold are the ones your invoice changed.</p>
+      <div class="ledger">
+        <div class="tabs" role="tablist" aria-label="Reports">
+          <button role="tab" type="button" data-report="tb" aria-selected="true">Trial Balance</button>
+          <button role="tab" type="button" data-report="pl" aria-selected="false" tabindex="-1">Profit &amp; Loss</button>
+          <button role="tab" type="button" data-report="bs" aria-selected="false" tabindex="-1">Balance Sheet</button>
+        </div>
+        <div class="report" role="tabpanel" aria-live="polite"></div>
+      </div>
+      <p class="aside">There are 18 reports, from ageing to stock value, and one “as on” date that takes the main ones, such as profit and loss and the balance sheet, back to any day you pick.</p>
+    </section>
+
+    <section class="room in-zi" id="ask" data-in="zi">
+      <span class="by face f-asha" aria-hidden="true">A</span>
+      <div class="sidebyside">
+        <div>
+          <h2 class="fact">At 6:20 Asha asked for tomorrow in a sentence.</h2>
+          <p class="lead">ZI, the assistant inside Zef, finds, creates and assigns tasks and looks after projects. It works with the access of the person who asks, lists each step it took, and waits for a yes before it deletes anything.</p>
+          <p><a href="/zi">See what else ZI does, and how other AI tools can work with Zef</a></p>
+        </div>
+        <div class="win zi" aria-label="The ZI assistant">
+          <span class="orb" aria-hidden="true"></span>
+          <p class="zi-ask">Create a task to deliver the chairs to Kaveri on Friday at 11am and give it to Ben</p>
+          <ul class="zi-steps">
+            <li><i><svg class="i"><use href="#i-check"/></svg></i>Found Ben on your team<span>Done</span></li>
+            <li><i><svg class="i"><use href="#i-check"/></svg></i>Created “Deliver the chairs to Kaveri”<span>Done</span></li>
+            <li><i><svg class="i"><use href="#i-check"/></svg></i>Assigned it to Ben, due Fri 8 Jan, 11:00 AM<span>Done</span></li>
+          </ul>
+          <p class="zi-in">Ask ZI anything</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="room with-suite" data-in="hall">
+      <h2 class="fact">Take the rooms you need.</h2>
+      <p class="lead">Each module is sold on its own, by the person, and one sign-in opens them all. Add another later and its door is already there.</p>
+      <ul class="suite">
+        <li class="in-accounts"><a href="/accounts">Accounts</a><p>Invoices and bills</p><p>GST and TDS working</p><p>Stock and godowns</p><p>Bank matching</p><p>18 reports</p><p>Assets, loans, cap table</p></li>
+        <li class="in-tracker"><a href="/tracker">Tracker</a><p>Tasks in five views</p><p>Sprints and epics</p><p>Projects and their money</p><p>Workload</p><p>Notes</p><p>Reminders</p></li>
+        <li class="in-workspace"><a href="/workspace">Workspace</a><p>Calendar</p><p>Chat and calls</p><p>Your own mailbox</p><p>Drive</p><p>Documents and sheets</p><p>Whiteboard</p></li>
+        <li class="in-people"><a href="/people">People</a><p>Attendance and shifts</p><p>Leave</p><p>Payroll with PF and ESI</p><p>Hiring</p><p>Goals and reviews</p><p>A page for each person</p></li>
+        <li class="in-zi"><a href="/zi">ZI</a><p>Runs your task list</p><p>Drafts tasks and mail</p><p>Rewrites your text</p><p>Reads bills from a photo</p><p>Starts a slide deck</p><p>Lets other AI tools in</p></li>
+      </ul>
+    </section>
+
+    <section class="room outside" data-in="hall">
+      <h2 class="fact">What Zef will not do for you.</h2>
+      <p class="lead">You would find out in the first week, so here it is now.</p>
+      <dl class="qa">
+        <div><dt>Will it file my GST return?</dt><dd>No. It prepares the working, compares your purchases with the GSTR-2B lines you upload, and gives you the GSTR-1 file in the portal’s format. You, or your accountant, upload it.</dd></div>
+        <div><dt>Does it make e-invoices and e-way bills?</dt><dd>Not with the government portal. If you need an IRN on every invoice today, tell us before you decide.</dd></div>
+        <div><dt>Does it connect to my bank?</dt><dd>No live feed. You upload the statement and Zef matches it. It records payments, it does not move money.</dd></div>
+        <div><dt>Can I bring my Tally data?</dt><dd>Yes, mostly. Groups, ledgers, stock items and the ledger lines of vouchers come in from Tally XML or Excel. Stock lines on old vouchers do not.</dd></div>
+        <div><dt>Does it pay salaries?</dt><dd>It works out payslips with PF and ESI and fills in the journal for you to post. You make the transfer from your bank.</dd></div>
+        <div><dt>Is there a phone app?</dt><dd>Not in the app stores yet. Zef runs in the browser.</dd></div>
+        <div><dt>Where do ZI’s answers come from?</dt><dd>From Google’s Gemini models. What you ask ZI is sent to them, and to a small outside model that sorts requests. ZI drafts, and a person checks.</dd></div>
+        <div><dt>Can I just sign up?</dt><dd>Not on your own yet. We set up your organisation with you after a walkthrough.</dd></div>
+      </dl>
+    </section>
+
+  <!-- the way out -->
+  <section class="room close" data-in="hall">
+        <h2 class="fact">The day, added up.</h2>
+        <ul class="tally">
+          <li><b data-tally="sale">2 chairs</b> sold for <span data-tally="total">₹11,800</span></li>
+          <li><b>1 meeting</b> <span data-tally="meeting">Ben made from a sentence</span></li>
+          <li><b>2 days</b> of leave <span data-tally="leave">Asha approved</span></li>
+          <li><b data-tally="bank">5 of 5</b> bank lines <span data-tally="matcher">Kabir matched</span></li>
+          <li>Books agree at <b data-tally="trial">₹7,76,800</b></li>
+        </ul>
+  </section>
+  <section class="exit">
+    <div>
+      <h2>Come and walk through it.</h2>
+      <p class="lead">Tell us what you run. We will show you Zef with your kind of work in it, and answer the awkward questions.</p>
+    </div>
+    <a class="btn btn-ink btn-big" href="/walkthrough">Book a walkthrough</a>
+  </section>
+</main>
+<!--footer-->
+</body>
 </html>

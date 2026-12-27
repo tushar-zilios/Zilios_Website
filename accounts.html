@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<!--head-->
+<link rel="stylesheet" href="/src/styles/foundations.css">
+<link rel="stylesheet" href="/src/styles/rooms.css">
+<link rel="stylesheet" href="/src/styles/app.css">
+<link rel="stylesheet" href="/src/styles/accounts.css">
+<script type="module" src="/src/page.ts"></script>
+</head>
+<body>
+<!--header-->
+<main id="main">
+  <section class="entrance in-accounts">
+    <div class="lobby-floor"></div>
+    <div class="entrance-say">
+      <h1>Enter it once.</h1>
+      <p class="lead">Post an invoice and Zef writes the debit and the credit, moves the stock and works out the GST. Nobody enters it a second time.</p>
+    </div>
+    <!--plan:accounts-->
+  </section>
+
+    <section class="room" id="rehearsal">
+      <div class="two">
+        <h2 class="fact">Try a voucher before you post it.</h2>
+        <div>
+          <p class="lead">Voucher Walkthrough steps through your vouchers one at a time, drafts included, and shows what each does to the trial balance, the profit and loss and the balance sheet.</p>
+          <p class="aside" style="margin-top:14px">It saves nothing. It takes up to 500 vouchers at a time, and leaves the value of closing stock out.</p>
+        </div>
+      </div>
+      <div class="win rehearsal" data-demo="rehearsal">
+        <div class="r-left">
+          <div class="r-bar"><b data-at aria-live="polite">Voucher 3 of 8</b><button type="button" class="btn btn-line" data-go="-1">Back</button><button type="button" class="btn btn-gold" data-go="1">Next</button></div>
+          <ol class="steps"></ol>
+        </div>
+        <div class="r-right">
+          <ul class="entry" aria-label="Debit and credit lines of this voucher"></ul>
+          <table class="effect"><thead><tr><th scope="col">Trial balance after it</th><th scope="col">Debit</th><th scope="col">Credit</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="room in-accounts">
+      <h2 class="fact">The accountant’s year, in Zef.</h2>
+      <div class="diary">
+        <section>
+          <h3>Every day</h3>
+          <ul>
+            <li><b>Sell at the counter</b>F8 opens Sales mode on the full screen. Pick or scan an item, press Enter through the fields, take the money and print.</li>
+            <li><b>Invoice in your own design</b>Three document designs, your own fields and footers, and recurring invoices for the customers who take the same thing every month.</li>
+            <li><b>Read a bill from a photo</b>Scan Document reads the number, date, GSTIN, total and items from quotes, orders, bills and receipt notes, and opens a filled form. You check it and save it. It needs ZI and Workspace.</li>
+            <li><b>Pay with TDS worked out</b>Pay a bill and Zef previews the deduction from the section’s rate and threshold. Eight sections are built in, from 194C to 194Q.</li>
+            <li><b>Keep stock where it is</b>Items by godown, with batch, expiry or serial numbers, a barcode to scan and an alert when a godown runs low.</li>
+            <li><b>Know who owes you</b>Customers with ageing and credit limits, vendors with their GSTIN, PAN, terms and bank details beside their bills.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Every month</h3>
+          <ul>
+            <li><b>Match the bank</b>Upload the statement as CSV, Excel, OFX or QFX. Zef suggests an entry for each line and you confirm it.</li>
+            <li><b>Prepare GSTR-1</b>Eleven sections, with errors and warnings listed. When it is clean you download the JSON in the portal’s format and upload it yourself.</li>
+            <li><b>Compare GSTR-2B</b>Put your 2B lines in our CSV layout and see which bills match, which differ, and which are missing on either side.</li>
+            <li><b>Work out GSTR-3B</b>A summary of what you sold, what you can claim and what is left to pay in cash, with credit used in the order the law sets.</li>
+            <li><b>Keep reverse charge honest</b>From liability to challan to credit claimed, bill by bill, with the months that do not agree listed.</li>
+            <li><b>Post the salaries</b>From a payroll run in People, one button fills in the journal here. You read it and post it.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Every year</h3>
+          <ul>
+            <li><b>Depreciate in one go</b>Straight line or written down value, one journal for every active asset. Sale, scrapping and revaluation post their own gain or loss.</li>
+            <li><b>Look back to any date</b>Pick an “as on” date once, and the balance sheet, profit and loss, dues and new vouchers move to it.</li>
+            <li><b>Close the year</b>An admin closes a financial year so nothing more can be posted into it, and can open it again.</li>
+            <li><b>Set a budget</b>By ledger or by group for the year, next to what was really spent.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>When it comes up</h3>
+          <ul>
+            <li><b>Take a loan</b>Seven kinds, each with its schedule. See what a prepayment or a new rate would do before you apply it.</li>
+            <li><b>Raise money</b>Share classes, funding rounds, ESOP grants, convertibles and dividends, with the cap table on any date and an entry in the books for each.</li>
+            <li><b>Open a branch</b>With its own GST details, a ready chart of accounts, and five main reports for one branch or for all of them together.</li>
+            <li><b>Work with a project</b>Tag an invoice or a bill with a project and its income and expense appear on the project’s own page.</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="room">
+      <div class="two">
+        <h2 class="fact">For the accountant who comes in from outside.</h2>
+        <div class="said">
+          <p class="lead">Invite them by email to a branch’s books. They work in the same entries you do, so nothing is sent back and forth.</p>
+          <p>They will find what they expect. <b>23 voucher types</b>, with F4 to F9 where Tally users look for them. <b>44 groups and 111 ledgers</b> ready in a new branch, on an April to March year. A <b>Day Book</b> of every voucher by date. A <b>Manual Journal</b> that will not post until it balances.</p>
+          <p>And they can take it away. Reports export to <b>PDF, Excel, CSV or JSON</b>, and the eleven GST reports to Excel or PDF.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="room in-accounts" id="tally">
+      <h2 class="fact">Coming from Tally.</h2>
+      <p class="lead">Export from Tally as XML, or fill the Excel template. Vouchers come in one year and one type at a time.</p>
+      <div class="versus">
+        <div class="yes"><h3>What comes with you</h3><ul><li>Groups and ledgers</li><li>Stock items</li><li>Vouchers, with their ledger lines</li></ul></div>
+        <div class="no"><h3>What stays behind</h3><ul><li>The stock lines on old vouchers</li><li>Anything that uses a ledger name Zef cannot find. It is listed for you to fix, never guessed.</li></ul></div>
+      </div>
+      <p class="aside">Do not take our word for it. Print the trial balance from Tally on the day you compare, open the one in Zef, and lay them side by side. Move when they agree.</p>
+    </section>
+
+    <section class="room outside">
+      <h2 class="fact">Where it stops today.</h2>
+      <dl class="qa">
+        <div><dt>Returns</dt><dd>Zef prepares GST and TDS working. It does not file either. The TDS export is for review and is not in the FVU format.</dd></div>
+        <div><dt>E-invoices and e-way bills</dt><dd>There is no connection to the government portal, so Zef does not produce a real IRN.</dd></div>
+        <div><dt>Money</dt><dd>Zef records payments. It does not make them, and it has no live link to your bank.</dd></div>
+        <div><dt>Currency</dt><dd>The books are kept in rupees.</dd></div>
+        <div><dt>Closing dates</dt><dd>You can close a whole financial year. You cannot lock a single month yet.</dd></div>
+        <div><dt>Sending invoices</dt><dd>You print or save an invoice. Zef does not email it to your customer for you.</dd></div>
+      </dl>
+    </section>
+
+  <section class="exit in-accounts">
+    <p>Bring your own trial balance to the walkthrough.</p>
+    <a class="btn btn-ink btn-big" href="/walkthrough">Book a walkthrough</a>
+  </section>
+</main>
+<!--footer-->
+</body>
+</html>

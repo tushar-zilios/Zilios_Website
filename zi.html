@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<!--head-->
+<link rel="stylesheet" href="/src/styles/foundations.css">
+<link rel="stylesheet" href="/src/styles/rooms.css">
+<link rel="stylesheet" href="/src/styles/app.css">
+<link rel="stylesheet" href="/src/styles/zi.css">
+<script type="module" src="/src/page.ts"></script>
+</head>
+<body>
+<!--header-->
+<main id="main">
+  <section class="entrance in-zi">
+    <div class="lobby-floor"></div>
+    <div class="entrance-say">
+      <h1>Just ask.</h1>
+      <p class="lead">ZI is the assistant inside Zef. It looks after your task list on request and writes the first draft of things you would rather not start.</p>
+    </div>
+    <!--plan:zi-->
+  </section>
+
+    <section class="room" id="ask">
+      <div class="asking" data-demo="ask">
+        <div>
+          <h2 class="fact">It does the errand and shows its steps.</h2>
+          <p class="lead" style="margin-top:22px">Press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Z</kbd> anywhere in Zef and type. Pick one of these to see what comes back.</p>
+          <div class="asks">
+            <button type="button" data-ask="find" aria-pressed="false">What is holding up the Kaveri project?</button>
+            <button type="button" data-ask="make" aria-pressed="false">Create a task to photograph the room on Monday and give it to Asha</button>
+            <button type="button" data-ask="remove" aria-pressed="true">Delete the old layout task for Harbour Cafe</button>
+          </div>
+        </div>
+        <div class="win zi" aria-label="The ZI assistant">
+          <span class="orb" aria-hidden="true"></span>
+          <div class="zi-log" aria-live="polite">
+            <p class="zi-ask">Delete the old layout task for Harbour Cafe</p>
+            <p class="zi-answer" style="margin-top:18px">ZI finds the task, then waits for you to press Confirm.</p>
+          </div>
+        </div>
+      </div>
+      <p class="aside">The assistant works with tasks and projects. It uses the access of the person who asks. Deleting a task, deleting a project and taking a team off a project wait for a yes; the rest it does straight away.</p>
+    </section>
+
+    <section class="room in-zi">
+      <h2 class="fact">You give it a line. You get a draft.</h2>
+      <ul class="trade">
+        <li><p class="give">Say what the job is</p><p class="get">A filled task form, with the people, dates, checklist, milestones and project matched to the ones you have. You press Create.</p></li>
+        <li><p class="give">Say what the email should cover</p><p class="get">A subject, the recipients and the text, in the compose window. It lists what it could not work out. It never presses Send.</p></li>
+        <li><p class="give">Photograph a bill</p><p class="get">The number, date, GSTIN, total and items in the right form, for seven kinds of business document. You check it against the paper and save. Needs Accounts and Workspace.</p></li>
+        <li><p class="give">Select a clumsy paragraph</p><p class="get">The same thing said more clearly, in chat, notes, documents and task descriptions. Read it before you keep it.</p></li>
+        <li><p class="give">Describe a presentation</p><p class="get">Up to 20 slides of titles, points and speaker notes. It is an outline, not a design, and nobody has checked the facts but you.</p></li>
+      </ul>
+    </section>
+
+    <section class="room" id="mcp">
+      <div class="two">
+        <h2 class="fact">Bring the AI you already use.</h2>
+        <div>
+          <p class="lead">Zef has an MCP server, so a tool such as Claude Desktop can work with your books, leave, files, messages and tasks through one connection.</p>
+          <p>There are 258 tools in eight areas. 120 of them only read. The rest make changes, and they do it as the person whose token they carry.</p>
+        </div>
+      </div>
+      <table class="tools">
+        <thead><tr><th scope="col">You ask your AI tool</th><th scope="col">It uses</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Who is on leave this week?</th><td><code>list_team_leaves</code></td></tr>
+          <tr><th scope="row">Show me the Kaveri account since April</th><td><code>get_ledger_statement</code></td></tr>
+          <tr><th scope="row">Post January’s rent payment</th><td><code>create_voucher</code></td></tr>
+          <tr><th scope="row">Put the review in my calendar for Thursday at four</th><td><code>create_calendar_event</code></td></tr>
+          <tr><th scope="row">Fix this bug and close the task</th><td><code>fix_task</code></td></tr>
+        </tbody>
+      </table>
+      <p class="aside">For the last one, a coding tool pulls the task and its comments from Zef, makes the change in your code, then writes back what it did. Zef never sees the code.</p>
+      <p class="aside" style="margin-top:14px">You connect with a token sent in a header, not with a sign-in button. A token opens everything its owner can open, so give it an expiry date and only to a tool you trust. You can revoke it at any time.</p>
+    </section>
+
+    <section class="room outside">
+      <h2 class="fact">Fair questions about it.</h2>
+      <dl class="qa">
+        <div><dt>Whose AI is it?</dt><dd>ZI runs on Google’s Gemini models, with a small outside model that first sorts out what kind of request it is. What you type to ZI is sent to them to be answered.</dd></div>
+        <div><dt>Can we choose the model?</dt><dd>Yes, for the assistant, task drafts, mail drafts and rewriting. Slides and scans use the one we set.</dd></div>
+        <div><dt>What does it use up?</dt><dd>Credits, by model and length. You see your own calls over 7, 30 or 90 days, and a manager sees the team’s. We top up credits for you.</dd></div>
+        <div><dt>Does it remember me?</dt><dd>No. The conversation is cleared when you close the panel.</dd></div>
+        <div><dt>Can it do my accounts?</dt><dd>The assistant cannot. It reads a scanned document into a form, and that is all. Through MCP, another AI tool can work with ledgers and vouchers.</dd></div>
+        <div><dt>Can we leave it out?</dt><dd>Yes. ZI is a module like the others. Zef works without it.</dd></div>
+      </dl>
+    </section>
+
+  <section class="exit in-zi">
+    <p>Ask it something of your own at the walkthrough.</p>
+    <a class="btn btn-ink btn-big" href="/walkthrough">Book a walkthrough</a>
+  </section>
+</main>
+<!--footer-->
+</body>
+</html>

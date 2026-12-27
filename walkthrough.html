@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<!--head-->
+<link rel="stylesheet" href="/src/styles/foundations.css">
+<link rel="stylesheet" href="/src/styles/rooms.css">
+<link rel="stylesheet" href="/src/styles/walkthrough.css">
+<script type="module" src="/src/page.ts"></script>
+</head>
+<body>
+<!--header-->
+<main id="main">
+  <section class="entrance porch">
+    <div class="entrance-say">
+      <h1>Come on in.</h1>
+    </div>
+    <!--plan:walkthrough-->
+  </section>
+
+    <section class="room" data-demo="request">
+      <form novalidate>
+        <p class="letter"><span class="part">I am <label><span class="sr">Your name</span><input class="gap" name="name" data-what="your name" placeholder="your name" autocomplete="name" required></label></span> <span class="part">from <span class="keep"><label><span class="sr">Your company</span><input class="gap" name="company" data-what="your company" placeholder="your company" autocomplete="organization" required></label>.</span></span> <span class="part">We <span class="keep"><label><span class="sr">What your company does</span><input class="gap" name="trade" data-what="what you do" placeholder="make office furniture" autocomplete="off" required></label>.</span></span> <span class="part">Reach me at <span class="keep"><label><span class="sr">Your email address or phone number</span><input class="gap" name="reach" data-what="an email address or phone number" placeholder="email or phone" autocomplete="email" required></label>.</span></span></p>
+        <p class="picked" hidden></p>
+        <fieldset class="fieldset see"><legend>What do you want to see?</legend>
+          <label class="check"><input type="checkbox" name="see" value="accounts">Accounts</label>
+          <label class="check"><input type="checkbox" name="see" value="tracker">Tracker</label>
+          <label class="check"><input type="checkbox" name="see" value="workspace">Workspace</label>
+          <label class="check"><input type="checkbox" name="see" value="people">People</label>
+          <label class="check"><input type="checkbox" name="see" value="zi">ZI</label>
+        </fieldset>
+        <div class="field awkward"><label for="awkward">Your most awkward question</label><textarea id="awkward" name="awkward" rows="3"></textarea><small>Leave it empty if you would rather ask in person.</small></div>
+        <p class="err" role="alert" hidden></p>
+        <button type="submit" class="btn btn-ink">Prepare my request</button>
+      </form>
+      <div class="sent" hidden>
+        <h2 class="fact" tabindex="-1">Your request is ready.</h2>
+        <p class="lead sent-line"></p>
+        <pre></pre>
+        <button type="button" class="btn btn-ink copy-request">Copy the request</button>
+        <button type="button" class="btn edit-request">Change something</button>
+      </div>
+      <noscript><p class="lead">This form needs JavaScript to put your request together.</p></noscript>
+    </section>
+
+    <section class="room outside">
+      <div class="two">
+        <h2 class="fact">Bring the difficult things.</h2>
+        <ul class="bring">
+          <li><b>A trial balance</b> you trust, so we can compare it with one from Zef.</li>
+          <li><b>The spreadsheet</b> everybody is afraid to touch.</li>
+          <li><b>Last month’s payroll</b>, with the names taken out.</li>
+          <li><b>The person who will say no.</b> Their questions are the useful ones.</li>
+        </ul>
+      </div>
+    </section>
+</main>
+<!--footer-->
+</body>
+</html>

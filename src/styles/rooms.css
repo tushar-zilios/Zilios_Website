@@ -1,0 +1,614 @@
+@import './furniture.css';
+
+/* Below the plan the page is a row of rooms. Every section has a wall above it and a door in that wall. */
+#main {
+  border-inline: var(--w) solid var(--ink);
+}
+.room {
+  position: relative;
+  padding: calc(var(--dw) + clamp(44px, 6vh, 76px)) var(--gut) clamp(80px, 13vh, 160px);
+  background: var(--floor, var(--paper));
+  border-top: var(--w) solid var(--ink);
+  --at: 11%;
+}
+.room:nth-of-type(3n + 2) {
+  --at: 62%;
+}
+.room:nth-of-type(3n) {
+  --at: 36%;
+}
+/* the gap, and the arc the door swings through */
+.room::before {
+  content: '';
+  position: absolute;
+  left: var(--at);
+  top: calc(var(--w) * -1 - 1px);
+  width: var(--dw);
+  height: calc(var(--w) + 2px + var(--dw));
+  background:
+    linear-gradient(var(--floor, #fff) 0 0) 0 0 / 100% calc(var(--w) + 2px) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M99.400 0A99.400 99.400 0 0 1 0 99.400' fill='none' stroke='%23000' stroke-width='1.300' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+      0 100% / var(--dw) var(--dw) no-repeat;
+  pointer-events: none;
+}
+/* the leaf: shut when the wall comes into view, open by the time you reach it */
+.room::after {
+  content: '';
+  position: absolute;
+  left: var(--at);
+  top: 0;
+  width: 6px;
+  height: var(--dw);
+  background: var(--ink);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .room::after {
+      animation: open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 34%;
+    }
+  }
+}
+@keyframes open {
+  from {
+    transform: rotate(-90deg);
+  }
+}
+/* one room with two things in it: no wall between them */
+.room.on {
+  border-top: 0;
+  padding-top: 0;
+}
+.room.on::before,
+.room.on::after {
+  display: none;
+}
+/* whoever the section is about has just come in */
+.by {
+  position: absolute;
+  left: calc(var(--at) + var(--dw) * 0.42);
+  top: calc(var(--dw) * 0.5);
+  width: 38px;
+  height: 38px;
+  font-size: 16px;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.fact {
+  font-size: clamp(34px, 5vw, 92px);
+  line-height: 1.04;
+  font-weight: 450;
+  font-stretch: 125%;
+  letter-spacing: -0.045em;
+  max-width: 15.5em;
+}
+.lead {
+  font-size: clamp(20px, 1.6vw, 26px);
+  line-height: 1.42;
+  max-width: 33em;
+}
+.room > .lead {
+  margin-top: 28px;
+}
+.room p:not([class]) {
+  max-width: 36em;
+}
+.aside {
+  max-width: 44em;
+  margin-top: 40px;
+  color: var(--ink-soft);
+}
+.live {
+  color: var(--gold-ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 6vw;
+  align-items: start;
+}
+.fact + .two {
+  margin-top: 48px;
+}
+.two > p:not(.lead),
+.sidebyside p:not(.lead) {
+  color: var(--ink-soft);
+}
+.two > div > p + p {
+  margin-top: 16px;
+}
+.two .fact {
+  font-size: clamp(34px, 4.1vw, 76px);
+}
+.sidebyside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px 6vw;
+  align-items: center;
+}
+.sidebyside .fact {
+  font-size: clamp(34px, 4.1vw, 76px);
+}
+.sidebyside .lead {
+  margin: 28px 0 18px;
+}
+.sidebyside .win p {
+  color: inherit;
+}
+@media (max-width: 960px) {
+  .two,
+  .sidebyside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sidebyside.flip > .win {
+    order: 2;
+  }
+}
+.pop {
+  animation: pop 0.6s var(--ease);
+}
+@keyframes pop {
+  from {
+    background: rgb(215 154 28 / 0.55);
+  }
+  to {
+    background: rgb(215 154 28 / 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop {
+    animation: none;
+  }
+}
+
+/* what is not in the building is outside it */
+.outside {
+  --floor: var(--street);
+}
+
+/* the five modules as five rooms, each with a door onto the hall above them */
+.room.with-suite {
+  padding-bottom: 0;
+}
+.suite {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--w);
+  margin: 64px calc(var(--gut) * -1) 0;
+  padding-top: var(--w);
+  background: var(--ink);
+}
+.suite li {
+  position: relative;
+  background: var(--floor);
+  padding: 82px clamp(14px, 1.6vw, 28px) 48px;
+}
+.suite li::before {
+  content: '';
+  position: absolute;
+  left: clamp(14px, 1.6vw, 28px);
+  top: calc(var(--w) * -1 - 1px);
+  width: 58px;
+  height: calc(var(--w) + 2px);
+  background: linear-gradient(#fff 50%, var(--floor) 0);
+}
+.suite li::after {
+  content: '';
+  position: absolute;
+  left: clamp(14px, 1.6vw, 28px);
+  top: 0;
+  width: 58px;
+  height: 58px;
+  border: 1.25px solid var(--ink);
+  border-width: 0 1.25px 1.25px 5px;
+  border-radius: 0 0 100% 0;
+}
+.suite a {
+  display: block;
+  text-decoration: none;
+  font-size: clamp(24px, 2.05vw, 38px);
+  line-height: 1;
+  font-weight: 450;
+  font-stretch: 125%;
+  letter-spacing: -0.045em;
+  margin-bottom: 20px;
+}
+.suite a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.suite li:hover a {
+  text-decoration: underline;
+}
+.suite p {
+  padding: 8px 0 5px;
+  line-height: 1.25;
+}
+@media (max-width: 1100px) {
+  .suite {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .suite li {
+    grid-column: span 2;
+  }
+  .suite li:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
+@media (max-width: 700px) {
+  .suite li,
+  .suite li:nth-child(-n + 2) {
+    grid-column: 1 / -1;
+    padding: 76px var(--gut) 34px;
+  }
+  .suite li::before,
+  .suite li::after {
+    left: var(--gut);
+  }
+}
+
+/* questions with plain answers */
+.qa {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 6vw;
+  margin-top: 56px;
+}
+.qa > div {
+  border-top: 2px solid var(--ink);
+  padding: 20px 0 38px;
+}
+.qa dt {
+  font-size: 23px;
+  line-height: 1.2;
+  font-weight: 500;
+  font-stretch: 116%;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.qa dd {
+  margin: 10px 0 0;
+  max-width: 34em;
+}
+@media (max-width: 820px) {
+  .qa {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The top of an inner page: you are standing in one room, seen from above. */
+.entrance {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  min-height: min(76svh, 900px);
+  background: var(--floor, var(--paper));
+  overflow: hidden;
+}
+.entrance-say {
+  position: relative;
+  z-index: 2;
+  padding: clamp(40px, 8vh, 96px) 0 clamp(34px, 6vh, 64px) var(--gut);
+  display: flex;
+  flex-direction: column;
+}
+.entrance h1 {
+  font-size: clamp(50px, min(8.6vw, 19svh), 190px);
+  line-height: 0.95;
+  font-weight: 450;
+  font-stretch: 125%;
+  letter-spacing: -0.05em;
+  margin-left: -0.045em;
+}
+.entrance .lead {
+  margin-top: auto;
+  padding-top: 42px;
+  max-width: 27em;
+}
+.entrance .btn {
+  align-self: flex-start;
+  margin-top: 28px;
+}
+.lobby-floor {
+  left: 53%;
+}
+.entrance .scene {
+  position: relative;
+  align-self: center;
+  justify-self: end;
+  width: min(100%, 92svh);
+  height: auto;
+  padding: 24px clamp(14px, 3vw, 52px) 24px 0;
+  box-sizing: border-box;
+}
+@media (max-width: 820px) {
+  .entrance {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  /* the words get a room of their own, so the walls of the drawing end at theirs */
+  .entrance-say {
+    padding: 40px var(--gut) 34px;
+    border-bottom: var(--w) solid var(--ink);
+  }
+  .entrance h1 {
+    font-size: clamp(46px, 14.4vw, 104px);
+  }
+  .entrance .lead {
+    padding-top: 26px;
+  }
+  .lobby-floor {
+    grid-area: 2 / 1;
+    left: 0;
+  }
+  .entrance .scene {
+    grid-area: 2 / 1;
+    justify-self: center;
+    width: 100%;
+    padding: 30px var(--gut) 34px;
+    clip-path: inset(0 -100vw -100vh);
+  }
+  .scene .side {
+    display: none;
+  }
+  .scene .stacked {
+    display: inline;
+  }
+}
+
+/* a long list read the way a diary is read: when on the left, what on the right */
+.diary {
+  margin-top: 60px;
+}
+.diary > section {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
+  gap: 20px 5vw;
+  padding: 36px 0 46px;
+  border-top: 2px solid var(--ink);
+}
+.diary h3 {
+  font-size: clamp(28px, 2.9vw, 52px);
+  font-weight: 450;
+  font-stretch: 125%;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  position: sticky;
+  top: calc(var(--head) + 40px);
+  align-self: start;
+}
+.diary ul {
+  columns: 2;
+  column-gap: 4vw;
+}
+.diary li {
+  break-inside: avoid;
+  padding-bottom: 28px;
+}
+.diary b,
+.said b {
+  font-weight: 600;
+}
+.diary li b {
+  display: block;
+  font-size: 1.12em;
+  line-height: 1.3;
+}
+@media (max-width: 1000px) {
+  .diary > section {
+    grid-template-columns: 1fr;
+  }
+  .diary h3 {
+    position: static;
+  }
+}
+@media (max-width: 700px) {
+  .diary ul {
+    columns: 1;
+  }
+}
+
+/* two rooms side by side, one lit and one not */
+.versus {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--w);
+  margin-top: 56px;
+  background: var(--ink);
+  border: var(--w) solid var(--ink);
+}
+.versus > div {
+  padding: 28px clamp(20px, 2.6vw, 42px) 34px;
+}
+.versus h3 {
+  font-size: clamp(24px, 2.2vw, 38px);
+  font-weight: 450;
+  font-stretch: 122%;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  margin-bottom: 20px;
+}
+.versus li {
+  padding: 11px 0 9px;
+  border-top: 1px solid var(--rule);
+}
+.versus .yes {
+  background: #fff;
+}
+.versus .no {
+  background: #c9cac6;
+}
+@media (max-width: 760px) {
+  .versus {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* keys and what they do */
+.keylist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+  gap: 0 5vw;
+  margin-top: 48px;
+}
+.keylist > div {
+  display: grid;
+  grid-template-columns: 11.5em minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 13px 0;
+  border-top: 1px solid var(--rule);
+}
+.keylist dt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-weight: 500;
+}
+.keylist dd {
+  margin: 0;
+}
+@media (max-width: 420px) {
+  .keylist > div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+/* the way out */
+.exit {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px 60px;
+  padding: clamp(56px, 9vh, 96px) var(--gut);
+  border-top: var(--w) solid var(--ink);
+  background: var(--floor, var(--paper));
+}
+.exit :is(h2, p:not(.lead)) {
+  font-size: clamp(28px, 3.3vw, 58px);
+  line-height: 1.08;
+  font-weight: 450;
+  font-stretch: 125%;
+  letter-spacing: -0.04em;
+  max-width: 17em;
+  text-wrap: balance;
+}
+.exit h2 {
+  font-size: clamp(34px, 5vw, 92px);
+}
+.exit h2 + .lead {
+  margin-top: 24px;
+}
+@media (max-width: 760px) {
+  .exit {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* form fields, used by pricing, people and the walkthrough */
+.field {
+  display: grid;
+  gap: 8px;
+}
+.field > label,
+.field > legend,
+.fieldset > legend {
+  font-weight: 500;
+  font-size: 20px;
+  font-stretch: 108%;
+  padding: 0;
+}
+.field small {
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+.field input:not([type='range'], [type='checkbox'], [type='radio']),
+.field textarea,
+.field select {
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 16px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: #fff;
+}
+.field input[aria-invalid='true'],
+.field textarea[aria-invalid='true'] {
+  border-color: var(--bad);
+}
+.fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.err {
+  color: var(--bad);
+  font-weight: 600;
+}
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 34px;
+  background: none;
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 6px;
+  background: linear-gradient(90deg, var(--ink) var(--fill, 50%), rgb(0 0 0 / 0.25) 0);
+}
+input[type='range']::-moz-range-track {
+  height: 6px;
+  background: linear-gradient(90deg, var(--ink) var(--fill, 50%), rgb(0 0 0 / 0.25) 0);
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 30px;
+  height: 30px;
+  margin-top: -12px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: var(--ink);
+}
+input[type='range']::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: var(--ink);
+}
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.check input {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: #fff;
+  cursor: pointer;
+}
+.check input[type='radio'] {
+  border-radius: 50%;
+}
+.check input:checked {
+  background: var(--ink)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.6 3.6 7.4-8'/%3E%3C/svg%3E")
+    center / 18px;
+}

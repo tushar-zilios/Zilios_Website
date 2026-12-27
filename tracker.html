@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<!--head-->
+<link rel="stylesheet" href="/src/styles/foundations.css">
+<link rel="stylesheet" href="/src/styles/rooms.css">
+<link rel="stylesheet" href="/src/styles/app.css">
+<link rel="stylesheet" href="/src/styles/tracker.css">
+<script type="module" src="/src/page.ts"></script>
+</head>
+<body>
+<!--header-->
+<main id="main">
+  <section class="entrance in-tracker">
+    <div class="lobby-floor"></div>
+    <div class="entrance-say">
+      <h1>Who does what.</h1>
+      <p class="lead">Every task has a person, a date and, if it is stuck, the thing it is waiting for. When that is finished, the next person can start.</p>
+    </div>
+    <!--plan:tracker-->
+  </section>
+
+    <section class="room" id="chain">
+      <div class="two">
+        <h2 class="fact">Close one and see who can start.</h2>
+        <div>
+          <p class="lead">Say that one task blocks another, and Zef keeps the second on Blocked until the first is closed. The check runs on down the whole chain.</p>
+          <p class="aside" style="margin-top:14px">These five are real buttons. Close a task, or reopen it.</p>
+        </div>
+      </div>
+      <div class="chain" data-demo="chain">
+        <ul class="links"></ul>
+        <p class="chain-say" aria-live="polite">“Cut the seat covers” cannot start until the fabric is confirmed.</p>
+      </div>
+    </section>
+
+    <section class="room in-tracker">
+      <div class="sidebyside flip">
+        <div class="win project" aria-label="A project page in Zef, on its Financials tab">
+          <p class="proj-name">Kaveri office fit-out</p>
+          <ul class="proj-tabs"><li>Tasks</li><li>Analytics</li><li class="on">Financials</li><li>Team</li><li>Settings</li></ul>
+          <dl class="proj-fig">
+            <div><dt>Total Income</dt><dd>₹1,60,000</dd></div>
+            <div><dt>Total Expense</dt><dd>₹1,20,000</dd></div>
+            <div><dt>Net Result</dt><dd>₹40,000</dd></div>
+            <div><dt>Margin</dt><dd>25%</dd></div>
+          </dl>
+          <ul class="proj-team">
+            <li><span class="face f-asha">A</span>Asha<span>Lead, 50%</span></li>
+            <li><span class="face f-kabir">K</span>Kabir<span>Workshop, 80%</span></li>
+            <li><span class="face f-meera">M</span>Meera<span>Upholstery, 40%</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="fact">The project knows what it cost.</h2>
+          <p class="lead">Tag an invoice or a bill with a project, and its income, expense and margin add up on the project’s page, beside its tasks and the people on it.</p>
+          <p>Nobody keeps a separate sheet for it, because the books, the task list and the staff records are the same product. The money tab needs Accounts and the team tab needs People.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="room">
+      <h2 class="sr">From one task to the whole team</h2>
+      <ul class="scale">
+        <li style="--n:0"><h3>A task</h3><p>A checklist, files, voice notes, comments with mentions and polls, and a second pair of eyes when you ask for a review. Look at the same list as a table, a Gantt chart, a board, a calendar or split.</p></li>
+        <li style="--n:1"><h3>A routine</h3><p>Tasks that come back every few days, weeks, months or years. Templates for the jobs you set up the same way each time. An escalation contact who is told if a deadline passes.</p></li>
+        <li style="--n:2"><h3>A sprint</h3><p>Plan from the backlog, watch the burndown and the scope, move what is left to the next one, and write down what went well and what did not.</p></li>
+        <li style="--n:3"><h3>A project</h3><p>Sub-projects on a map you can move around, epics that add up progress and time from everything inside them, and a read-only roadmap link for a client who has no Zef account.</p></li>
+        <li style="--n:4"><h3>A team</h3><p>Who has too much, what is late and what nobody owns, with approved leave for the next fourteen days beside each name. Eight fixed rules point at trouble and score the team out of 100.</p></li>
+      </ul>
+      <p class="aside">Which of these you get depends on the plan. Files, voice notes, reviews, time logs, blocking links, milestones, sprints, epics, templates and recurring tasks start with Team. Escalation, scheduled reports, public links and the whole team’s workload come with Business.</p>
+    </section>
+
+    <section class="room in-tracker">
+      <div class="two">
+        <h2 class="fact">Move a deadline without the mouse.</h2>
+        <p class="lead">The Gantt chart and the board both work from the keyboard. Move a task, and the ones waiting for it move by the same number of days. Zef tells you how many it moved.</p>
+      </div>
+      <dl class="keylist">
+        <div><dt><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>K</kbd></dt><dd>New task, from anywhere, even while you type</dd></div>
+        <div><dt><kbd>Alt</kbd><kbd>1</kbd> to <kbd>5</kbd></dt><dd>List, Gantt, Kanban, Calendar, Split</dd></div>
+        <div><dt><kbd>Shift</kbd><kbd>→</kbd></dt><dd>On the board, move the card to the next column</dd></div>
+        <div><dt><kbd>Shift</kbd><kbd>→</kbd></dt><dd>On the Gantt chart, move the deadline a day later</dd></div>
+        <div><dt><kbd>Shift</kbd><kbd>Alt</kbd><kbd>→</kbd></dt><dd>Move the whole bar</dd></div>
+        <div><dt><kbd>Alt</kbd><kbd>C</kbd></dt><dd>Show the critical path</dd></div>
+        <div><dt><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>→</kbd></dt><dd>Jump to the task that waits for this one</dd></div>
+        <div><dt><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>S</kbd></dt><dd>Take a screenshot, mark it up, make it a task</dd></div>
+      </dl>
+    </section>
+
+    <section class="room">
+      <div class="sidebyside">
+        <div>
+          <h2 class="fact">Notes that remember to call people.</h2>
+          <p class="lead">Keep a running list about a client, and Zef reminds you to follow up every 3, 7, 14 or 30 days, counted from the last time you wrote something.</p>
+          <p>Ordinary notes are written together, with everyone’s cursor in view, and sorted into notebooks and tags. A reminder can pop up quietly, or fill the screen and ring until you dismiss it or snooze it.</p>
+        </div>
+        <div class="win callback" aria-label="A contact note and its reminder">
+          <div class="cb-head"><span class="face">K</span><p><b>Kaveri Interiors</b><span class="muted">Follow up every 7 days</span></p></div>
+          <ul>
+            <li>Prefers the darker fabric, asked twice</li>
+            <li>Second floor opens in March, wants a quote by February</li>
+            <li>Loading bay closes at 5</li>
+          </ul>
+          <div class="cb-alarm"><svg class="i"><use href="#i-bell"/></svg><p><b>Follow up with Kaveri Interiors</b><span>10:00 AM</span></p><span class="snooze">Snooze 5 min</span><span class="dismiss">Dismiss</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="room outside">
+      <h2 class="fact">Where it stops today.</h2>
+      <dl class="qa">
+        <div><dt>Clients and outside helpers</dt><dd>They can open a read-only link to a task or a roadmap. There are no guest accounts for them to work in.</dd></div>
+        <div><dt>Time tracking</dt><dd>Hours are logged on billable tasks. Other tasks do not have a timer.</dd></div>
+        <div><dt>Insights</dt><dd>They come from eight fixed rules, not from AI.</dd></div>
+        <div><dt>Reminders</dt><dd>They arrive in Zef and in the browser. Zef does not send them by email, SMS or WhatsApp.</dd></div>
+      </dl>
+    </section>
+
+  <section class="exit in-tracker">
+    <p>Bring the project that is late. We will lay it out in Zef with you.</p>
+    <a class="btn btn-ink btn-big" href="/walkthrough">Book a walkthrough</a>
+  </section>
+</main>
+<!--footer-->
+</body>
+</html>

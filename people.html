@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<!--head-->
+<link rel="stylesheet" href="/src/styles/foundations.css">
+<link rel="stylesheet" href="/src/styles/rooms.css">
+<link rel="stylesheet" href="/src/styles/app.css">
+<link rel="stylesheet" href="/src/styles/people.css">
+<script type="module" src="/src/page.ts"></script>
+</head>
+<body>
+<!--header-->
+<main id="main">
+  <section class="entrance in-people">
+    <div class="lobby-floor"></div>
+    <div class="entrance-say">
+      <h1>Who is in today?</h1>
+      <p class="lead">Attendance, leave, shifts, hiring, reviews and payroll, kept in one place and seen everywhere somebody might ask.</p>
+    </div>
+    <!--plan:people-->
+  </section>
+
+    <section class="room" id="board">
+      <div class="inout" data-demo="clockin">
+        <div class="inout-head" aria-hidden="true"><span>Name</span><span>Out</span><span>In</span></div>
+        <ul class="plates">
+          <li><b>Asha</b><span class="slot"><span class="plate is-in"><span class="plate-why">Clocked in, 8:52 AM</span></span></span></li>
+          <li><b>Ben</b><span class="slot"><span class="plate is-in home"><span class="plate-why">Working from home</span></span></span></li>
+          <li><b>Dev</b><span class="slot"><span class="plate is-in"><span class="plate-why">Clocked in, 8:58 AM</span></span></span></li>
+          <li><b>Kabir</b><span class="slot"><span class="plate is-out"><span class="plate-why">On leave until Friday</span></span></span></li>
+          <li><b>Meera</b><span class="slot"><span class="plate is-out meera"><span class="plate-why">Not in yet</span></span></span></li>
+        </ul>
+        <div class="inout-do"><button type="button" class="btn btn-gold clock-btn">Clock in <kbd>Alt I</kbd></button><p class="in-count" aria-live="polite">Two in, one at home, one on leave. Meera is not in yet.</p></div>
+      </div>
+      <div class="two inout-text">
+        <h2 class="fact">Ask the board, not the group chat.</h2>
+        <div>
+          <p class="lead">Each person has their own space in Zef to clock in, ask for leave, log hours and follow their goals. What they do there shows beside their name wherever colleagues look for them.</p>
+          <p>Approve a leave, and it goes on the calendar, into the workload table, and to whoever called a one-off meeting with that person.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="room in-people" id="payroll">
+      <h2 class="fact">Payday, worked out in front of you.</h2>
+      <p class="lead">Move the salary, or take a day off without pay. This is the same arithmetic a payroll run does for each person.</p>
+      <div class="pay" data-demo="payslip">
+        <div class="pay-set">
+          <div class="field"><label for="gross">Monthly salary <output for="gross" data-pay="salary">₹32,000</output></label><input id="gross" name="gross" type="range" min="12000" max="120000" step="1000" value="32000"></div>
+          <div class="field"><label for="days">Unpaid days in January <output for="days" data-pay="days">0 days</output></label><input id="days" name="days" type="range" min="0" max="10" step="1" value="0"></div>
+          <p class="aside">Half of this salary is basic, a fifth is house rent and the rest is an allowance. You set your own split for each person.</p>
+        </div>
+        <div class="slip">
+          <p class="slip-head"><b>Northwind Studio</b><span>Payslip, January 2027</span></p>
+          <dl>
+            <div><dt>Basic</dt><dd data-pay="basic">16,000.00</dd></div>
+            <div><dt>House rent allowance</dt><dd data-pay="hra">6,400.00</dd></div>
+            <div><dt>Special allowance</dt><dd data-pay="allowance">9,600.00</dd></div>
+            <div class="sum"><dt>Gross earnings</dt><dd data-pay="gross">32,000.00</dd></div>
+            <div><dt>Provident fund<small data-pay="pfWhy">12% of ₹15,000, the wage ceiling</small></dt><dd data-pay="pf">1,800.00</dd></div>
+            <div><dt>ESI<small data-pay="esiWhy">None, because gross is above ₹21,000</small></dt><dd data-pay="esi">0.00</dd></div>
+            <div><dt>TDS<small>An estimate, 10% above ₹2,50,000 a year</small></dt><dd data-pay="tds">1,116.67</dd></div>
+          </dl>
+          <p class="slip-net">Net pay<b class="live" data-pay="net">₹29,083.33</b></p>
+        </div>
+        <div class="draft">
+          <h3>And the journal, already filled in</h3>
+          <table><thead><tr><th scope="col">Ledger</th><th scope="col">Debit</th><th scope="col">Credit</th></tr></thead><tbody></tbody></table>
+          <p>One button carries it to Accounts, in your own browser. You read it there and post it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="room">
+      <h2 class="fact">From the first call to the last day.</h2>
+      <div class="diary">
+        <section>
+          <h3>Before they join</h3>
+          <ul>
+            <li><b>Hire on a board</b>Candidates move from Applied to Hired. Colleagues refer people and see how far they get.</li>
+            <li><b>Set up an interview once</b>Zef shows when the panel is busy, puts the interview on their calendars, opens a video room and invites the candidate.</li>
+            <li><b>Prepare the first day</b>A template of tasks, documents and approvals, started for each new person and followed to the end.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Every week</h3>
+          <ul>
+            <li><b>Plan the shifts</b>A weekly roster you fill by clicking or dragging, with gaps in cover shown.</li>
+            <li><b>Send the timesheet</b>Hours against projects and tasks, filled in from the clock if you like.</li>
+            <li><b>Ask to work from home</b>Or for leave, a full day or half. The approver answers in Zef.</li>
+            <li><b>Fix a forgotten clock-out</b>Zef closes the day by your rules and the person asks for a correction.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Every month</h3>
+          <ul>
+            <li><b>Run payroll</b>Generate, submit, approve, mark as paid. Absences and unpaid leave are already in it.</li>
+            <li><b>Start reviews from facts</b>On the 1st, a draft review is ready for everyone who had three or more tasks in Tracker. The rating is left to you.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>When they leave</h3>
+          <ul>
+            <li><b>Clear every desk</b>HR, finance, IT, the manager and admin each sign off before it can be completed.</li>
+            <li><b>Keep the reasons</b>Notice dates, the exit interview and the last day stay on the record.</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="room outside">
+      <h2 class="fact">Where it stops today.</h2>
+      <dl class="qa">
+        <div><dt>Income tax</dt><dd>TDS on salary is a flat estimate, or a figure you type for each person. Zef does not work out the old and new regimes.</dd></div>
+        <div><dt>PF and ESI returns</dt><dd>You get working files in CSV. They are not in the portals’ upload formats, and Zef files nothing.</dd></div>
+        <div><dt>Professional tax</dt><dd>It is an amount you enter for each person. State slabs are not built in.</dd></div>
+        <div><dt>Payslips</dt><dd>HR downloads each payslip as a PDF. People cannot open them in their own space yet.</dd></div>
+        <div><dt>Clocking in</dt><dd>In the browser, or entered by HR. There is no link to a fingerprint or face machine.</dd></div>
+        <div><dt>Leave balance</dt><dd>A low balance shows a warning to the approver. It does not block the request.</dd></div>
+      </dl>
+    </section>
+
+  <section class="exit in-people">
+    <p>Bring last month’s payroll and we will run it again together.</p>
+    <a class="btn btn-ink btn-big" href="/walkthrough">Book a walkthrough</a>
+  </section>
+</main>
+<!--footer-->
+</body>
+</html>

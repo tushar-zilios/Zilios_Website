@@ -1,0 +1,67 @@
+/* Eight small rooms, every door shut and locked. */
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--w);
+  margin: 64px calc(var(--gut) * -1) 0;
+  padding-top: var(--w);
+  background: var(--ink);
+}
+.vault {
+  padding-bottom: 0;
+}
+.keys li {
+  position: relative;
+  padding: 60px clamp(18px, 2vw, 36px) 44px;
+  background: #fff;
+}
+.keys li:nth-child(4n + 1) {
+  padding-left: var(--gut);
+}
+/* the door: a gap in the wall with the leaf lying across it */
+.keys li::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--w) * -1 - 1px);
+  left: 34%;
+  width: 62px;
+  height: calc(var(--w) + 2px);
+  background: linear-gradient(#fff calc(50% - 2.5px), var(--ink) 0 calc(50% + 2.5px), #fff 0);
+}
+/* and the lock on it */
+.keys li::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--w) * -0.5 - 9px);
+  left: calc(34% + 38px);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--ink);
+}
+.keys h3 {
+  font-size: clamp(24px, 1.9vw, 34px);
+  line-height: 1.05;
+  font-weight: 450;
+  font-stretch: 122%;
+  letter-spacing: -0.04em;
+  margin-bottom: 12px;
+}
+@media (max-width: 1100px) {
+  .keys {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .keys li:nth-child(2n + 1) {
+    padding-left: var(--gut);
+  }
+}
+@media (max-width: 620px) {
+  .keys {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .keys li,
+  .keys li:nth-child(n) {
+    padding: 44px var(--gut) 34px;
+  }
+}

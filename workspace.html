@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<!--head-->
+<link rel="stylesheet" href="/src/styles/foundations.css">
+<link rel="stylesheet" href="/src/styles/rooms.css">
+<link rel="stylesheet" href="/src/styles/app.css">
+<link rel="stylesheet" href="/src/styles/workspace.css">
+<script type="module" src="/src/page.ts"></script>
+</head>
+<body>
+<!--header-->
+<main id="main">
+  <section class="entrance in-workspace">
+    <div class="lobby-floor"></div>
+    <div class="entrance-say">
+      <h1>Talk it over.</h1>
+      <p class="lead">Calendar, chat, calls, your mailbox, files and a whiteboard in one place, with the task or the leave you are talking about already in view.</p>
+    </div>
+    <!--plan:workspace-->
+  </section>
+
+    <section class="room" id="week">
+      <div class="two">
+        <h2 class="fact">Look at the week before you book it.</h2>
+        <p class="lead">Leave, shifts, birthdays and holidays sit on the same calendar as your meetings, and each one switches on and off. When is this team free to meet?</p>
+      </div>
+      <div class="win week" data-demo="week">
+        <fieldset class="layers"><legend class="sr">Show on the calendar</legend></fieldset>
+        <div class="week-grid"><div class="days"></div></div>
+        <p class="week-say" aria-live="polite">Meetings only. Switch on leave and holidays before you plan anything.</p>
+      </div>
+      <p class="aside">Google Calendar comes in one way: its events show in Zef, and Zef does not write to Google. Meetings that clash with approved leave are flagged to the organiser, with a new time suggested.</p>
+    </section>
+
+    <section class="room in-workspace">
+      <div class="two">
+        <h2 class="fact">Chat that ends in something done.</h2>
+        <div>
+          <p class="lead">Share a task and its card keeps up with the task’s status. Send an invitation and people answer it in the chat. Type a word you picked, like “meeting”, and it opens a form with the date already read.</p>
+          <p>Groups, threads, polls, voice messages, files up to 200 MB and messages that send themselves later. A call rings for the whole group and runs inside the conversation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="room files">
+      <h2 class="fact">Open the file where it is.</h2>
+      <p class="lead">Drive keeps the team’s files, and they open in Zef: write in one together, comment on it, save a version, all without downloading it and sending it back. Editing needs Zoc, which we switch on separately.</p>
+      <ul class="sheets">
+        <li style="--c:#2f5d9b"><b>Word</b>Tracked changes, comments, headers and a table of contents</li>
+        <li style="--c:#1f7a4d"><b>Excel</b>87 functions, 30 kinds of chart, pivot tables and slicers</li>
+        <li style="--c:#b8501f"><b>PowerPoint</b>Text, shapes, pictures, notes and a full-screen show</li>
+        <li style="--c:#a32626"><b>PDF</b>Highlight, sign, fill in, and move or remove pages</li>
+        <li style="--c:#4a3b32"><b>Markdown</b>Write in Default, Vim or Emacs keys, export to Word or PDF</li>
+        <li style="--c:#6b3f94"><b>Forms</b>13 kinds of question, with the answers landing in a sheet</li>
+      </ul>
+      <p class="aside">Some things in a complex Word or Excel file are beyond these editors, so try your most difficult file at the walkthrough. Plain text, JSON and CSV open too.</p>
+    </section>
+
+    <section class="room in-workspace">
+      <div class="sidebyside flip">
+        <div class="pod" data-demo="lobby">
+        <!--plan:pod-->
+        <div class="win lobby">
+          <div class="lob-top"><b>Harbour Cafe review</b><span class="lob-live">Live</span></div>
+          <ul class="lob-people">
+            <li><span class="face f-asha">A</span>Asha</li>
+            <li><span class="face f-kabir">K</span>Kabir</li>
+            <li class="lob-guest" hidden><span class="face f-leena">L</span>Leena, guest</li>
+          </ul>
+          <div class="lob-knock"><p><b>Leena is waiting</b><span class="muted">Joined from the link, no Zef account</span></p><button type="button" class="btn btn-line" data-let="no">Deny</button><button type="button" class="btn btn-gold" data-let="yes">Admit</button></div>
+          <p class="lob-say" aria-live="polite" hidden></p>
+        </div>
+        </div>
+        <div>
+          <h2 class="fact">A room with a door.</h2>
+          <p class="lead">Pods are meeting rooms that stay put. Your team walks in. A client opens a link, types a name and waits until the host lets them in.</p>
+          <p>Up to 50 people, with screen sharing, raised hands in a queue, background blur and noise cancellation. Pods does not record calls. Anyone in the room can still record their own screen, as with any call.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="room">
+      <div class="two">
+        <h2 class="fact">Keep the address you have.</h2>
+        <div>
+          <p class="lead">Connect Gmail, or any mailbox that speaks IMAP and SMTP. You read it, answer it and file it in Zef, and it is still your mailbox at your provider.</p>
+          <p>Drafts stay in step both ways. What you read or star here is read and starred there. Mail is sent through your own provider, with attachments up to 20 MB.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="room in-workspace">
+      <h2 class="fact">And a wall to draw on.</h2>
+      <p class="lead">The whiteboard in Zef has seven tools and shows everyone’s cursor by name. This one is only yours, and it is wiped when you leave.</p>
+      <div class="sketch" data-demo="sketch">
+        <canvas tabindex="0" role="img" aria-label="A whiteboard. Draw with a mouse, a finger or a pen."></canvas>
+        <div class="tray">
+          <fieldset class="inks"><legend class="sr">Pen colour</legend></fieldset>
+          <fieldset class="nibs"><legend class="sr">Line width</legend></fieldset>
+          <button type="button" class="btn btn-line" data-do="undo">Undo</button>
+          <button type="button" class="btn btn-line" data-do="wipe">Wipe</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="room outside">
+      <h2 class="fact">Where it stops today.</h2>
+      <dl class="qa">
+        <div><dt>People outside the company</dt><dd>They can join a meeting, get an invitation by email, fill in a form or open a shared file. They cannot join your chats.</dd></div>
+        <div><dt>Outlook, Slack and WhatsApp</dt><dd>None of them connect to Zef at the moment.</dd></div>
+        <div><dt>Searching mail</dt><dd>Search looks at the sender and subject of the mail that is loaded, not inside every message.</dd></div>
+        <div><dt>Storage</dt><dd>A team starts with 5 GB in Drive, and that can be raised. Deleted files stay in the trash for 7 to 90 days, as your admin decides.</dd></div>
+      </dl>
+    </section>
+
+  <section class="exit in-workspace">
+    <p>We hold the walkthrough in a Pod, so you see the door first.</p>
+    <a class="btn btn-ink btn-big" href="/walkthrough">Book a walkthrough</a>
+  </section>
+</main>
+<!--footer-->
+</body>
+</html>
