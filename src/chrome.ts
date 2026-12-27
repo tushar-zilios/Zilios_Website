@@ -30,7 +30,12 @@ function plan(): void {
     opener.addEventListener('click', () => {
       $('#menu')?.classList.remove('open')
       $('.menu-button')?.setAttribute('aria-expanded', 'false')
-      void import('./map3d.ts').then((m) => m.openMap()).catch((e) => console.warn('The plan could not load', e))
+      // the 3D code is fetched on the first press: show that something is coming
+      opener.setAttribute('aria-busy', 'true')
+      void import('./map3d.ts')
+        .then((m) => m.openMap())
+        .catch((e) => console.warn('The plan could not load', e))
+        .finally(() => opener.removeAttribute('aria-busy'))
     })
   }
 }

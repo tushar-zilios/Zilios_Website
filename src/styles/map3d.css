@@ -75,13 +75,109 @@
   background: var(--ink);
   color: var(--on-ink);
 }
-.map-wait {
+/* while the building arrives: its plan draws itself, room by room */
+.map-load {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 64px;
-  text-align: center;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: inherit;
+  transition:
+    opacity 0.45s ease,
+    scale 0.6s var(--ease),
+    visibility 0s 0.6s;
+}
+.map-load.done {
+  opacity: 0;
+  visibility: hidden;
+  scale: 1.12;
   pointer-events: none;
+}
+.map-load svg {
+  width: min(300px, 70%);
+  overflow: visible;
+}
+.map-load rect {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  fill-opacity: 0;
+}
+.map-load .in-hall {
+  fill: var(--sheet);
+}
+.map-load .in-accounts {
+  fill: var(--accounts);
+}
+.map-load .in-tracker {
+  fill: var(--tracker);
+}
+.map-load .in-workspace {
+  fill: var(--workspace);
+}
+.map-load .in-zi {
+  fill: var(--zi);
+}
+.map-wait {
+  text-align: center;
+}
+.map-progress {
+  width: min(220px, 60%);
+  height: 6px;
+  border: 1.5px solid var(--ink);
+}
+.map-progress i {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  transform-origin: left;
+  scale: 0 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .map-load rect {
+    animation: map-draw 2.4s ease-in-out infinite both;
+  }
+  .map-load rect:nth-child(2) {
+    animation-delay: 0.14s;
+  }
+  .map-load rect:nth-child(3) {
+    animation-delay: 0.28s;
+  }
+  .map-load rect:nth-child(4) {
+    animation-delay: 0.42s;
+  }
+  .map-load rect:nth-child(5) {
+    animation-delay: 0.56s;
+  }
+}
+@keyframes map-draw {
+  0% {
+    stroke-dashoffset: 1;
+    fill-opacity: 0;
+  }
+  28% {
+    stroke-dashoffset: 0;
+    fill-opacity: 0;
+  }
+  45%,
+  82% {
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    fill-opacity: 0;
+  }
+}
+.map-label {
+  transition: opacity 0.4s;
+}
+.map-stage.rising .map-label {
+  opacity: 0;
 }
 .map-stage {
   transition: background-color 0.6s;
@@ -91,6 +187,10 @@
 }
 .map-stage.night .map-wait {
   color: #fff;
+}
+.map-stage.night :is(.map-load rect, .map-progress) {
+  stroke: #fff;
+  border-color: #fff;
 }
 /* what is in the room that is awake */
 .map-card {
@@ -202,6 +302,16 @@
 }
 
 /* without 3D, a plain list of the rooms */
+/* the list below must show through, with only the message left */
+.map.flat .map-load {
+  top: auto;
+  padding: 16px;
+  background: none;
+  pointer-events: none;
+}
+.map.flat :is(.map-load svg, .map-progress) {
+  display: none;
+}
 .map.flat canvas {
   display: none;
 }

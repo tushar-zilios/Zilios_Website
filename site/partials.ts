@@ -48,7 +48,7 @@ export function head(page: string): string {
 <link rel="icon" href="/owl.svg" type="image/svg+xml">
 <link rel="alternate icon" href="/favicon.png" type="image/png">
 <link rel="preload" href="/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>${structured}
-<script>var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('zef-theme')}catch(e){}d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>`
+<script>var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('zef-theme')}catch(e){}d.dataset.theme=t==='dark'?'dark':'light'</script>`
 }
 
 export function header(page: string): string {

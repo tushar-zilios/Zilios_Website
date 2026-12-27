@@ -64,12 +64,24 @@ function build(): HTMLDialogElement {
     <div class="map-stage"><canvas></canvas><nav class="map-labels" aria-label="Rooms"></nav>
     <div class="map-card" inert><div class="map-card-in"><b></b><p></p><ul></ul></div><a class="map-open"></a></div>
     <p class="map-say" role="status"></p>
-    <div class="map-tools" role="toolbar" aria-label="Look at"></div><p class="map-wait" role="status">Drawing the building…</p></div>`
+    <div class="map-tools" role="toolbar" aria-label="Look at"></div>
+    <div class="map-load"><svg viewBox="0 0 160 100" aria-hidden="true">${[[4, 4, 44, 92], [52, 4, 50, 42], [106, 4, 50, 42], [52, 54, 50, 42], [106, 54, 50, 42]]
+      .map(([x, y, w, h], i) => `<rect class="in-${KEYS[i]}" x="${x}" y="${y}" width="${w}" height="${h}" pathLength="1"/>`)
+      .join('')}</svg><p class="map-wait" role="status">Drawing the building…</p><span class="map-progress" aria-hidden="true"><i></i></span></div></div>`
   document.body.append(box)
 
   const stage = $('.map-stage', box)!
   const canvas = $<HTMLCanvasElement>('canvas', box)!
   const wait = $('.map-wait', box)!
+  const loading = $('.map-load', box)!
+  const bar = $<HTMLElement>('.map-progress i', box)!
+  /** How much of the model has arrived, when it opened, and when the building began to rise. */
+  let got = 0
+  let ready = false
+  let shownFirst = false
+  let entered = false
+  let opened = 0
+  let intro: number | null = null
   const card = $('.map-card', box)!
   const open = $<HTMLAnchorElement>('.map-open', card)!
 
@@ -204,6 +216,18 @@ function build(): HTMLDialogElement {
   tools.append(tour, night)
 
   $('.map-close', box)!.addEventListener('click', () => box.close())
+  // A press on the dimmed page around it closes it. It has to start out there too,
+  // so turning the building and letting go outside doesn't.
+  const outside = (e: MouseEvent) => {
+    const r = box.getBoundingClientRect()
+    return e.target === box && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+  }
+  let began = false
+  box.addEventListener('pointerdown', (e) => (began = outside(e)))
+  box.addEventListener('click', (e) => {
+    if (began && outside(e)) box.close()
+    began = false
+  })
   box.addEventListener('close', () => {
     stopTour()
     hovered = null
@@ -340,9 +364,11 @@ function build(): HTMLDialogElement {
       }
       const shell = root.getObjectByName('building')
       if (shell) merge(shell)
-      wait.textContent = ''
+      ready = true
     },
-    undefined,
+    (e: ProgressEvent) => {
+      if (e.total) got = Math.min(1, e.loaded / e.total)
+    },
     () => {
       box.classList.add('flat')
       wait.textContent = 'The 3D model did not load. The rooms are still here.'
@@ -368,6 +394,44 @@ function build(): HTMLDialogElement {
     owl.position.set(ROOMS.hall.owl[0], 0, ROOMS.hall.owl[1])
     scene.add(owl)
   })
+
+  /* ---- coming in ---- */
+
+  /** The drawing clears, the camera swoops down and the rooms come up one after another. */
+  const enterScene = () => {
+    entered = shownFirst = true
+    loading.classList.add('done')
+    wait.textContent = ''
+    if (still.matches) return
+    intro = performance.now()
+    stage.classList.add('rising')
+    rise(intro)
+    camera.position.setFromSphericalCoords(far * 1.3, 0.16, turn - 0.7)
+    controls.target.set(0, 0, 0)
+    travel(view(picked), 1600)
+  }
+  /** Where each room has got to, on its way up. */
+  const rise = (now: number) => {
+    const since = intro === null ? Infinity : now - intro
+    KEYS.forEach((name, i) => {
+      const u = Math.min(1, Math.max(0, (since - 120 - i * 130) / 700))
+      // past full height and back, like something set down
+      const k = 1 + 2.4 * (u - 1) ** 3 + 1.4 * (u - 1) ** 2
+      rooms.get(name)?.scale.setScalar(1).setY(Math.max(0.001, k))
+    })
+    if (intro !== null && since > 1500) {
+      intro = null
+      stage.classList.remove('rising')
+    }
+  }
+  /** While the model arrives. The first time it is held long enough to be seen. */
+  const progress = (now: number) => {
+    const least = shownFirst || still.matches ? 0 : 1300
+    const elapsed = now - opened
+    const time = least ? Math.min(1, elapsed / least) : 1
+    bar.style.scale = `${Math.max(0.04, Math.min(time, ready ? 1 : Math.max(got * 0.9, 0.1)))} 1`
+    if (ready && elapsed >= least) enterScene()
+  }
 
   /* ---- pointing and pressing ---- */
 
@@ -427,6 +491,7 @@ function build(): HTMLDialogElement {
   /* ---- the camera ---- */
 
   let far = 20
+  let framed = ''
   let turn = 0
   let flight: { start: number; time: number; from: [any, any]; to: [any, any]; then?: () => void } | null = null
   const view = (room: Room | null): [position: any, target: any] => {
@@ -463,6 +528,7 @@ function build(): HTMLDialogElement {
   const frame = () => {
     const { width, height } = stage.getBoundingClientRect()
     if (!width || !height) return
+    framed = `${width} ${height}`
     renderer.setSize(width, height, false)
     camera.aspect = width / height
     camera.updateProjectionMatrix()
@@ -483,7 +549,11 @@ function build(): HTMLDialogElement {
     controls.target.copy(target)
     controls.update()
   }
-  new ResizeObserver(frame).observe(stage)
+  // Only a real change of size moves the camera: opening must not cut the swoop short.
+  new ResizeObserver(() => {
+    const { width, height } = stage.getBoundingClientRect()
+    if (`${width} ${height}` !== framed) frame()
+  }).observe(stage)
 
   /* ---- alive ---- */
 
@@ -498,6 +568,9 @@ function build(): HTMLDialogElement {
     const calm = still.matches
     const ease = (rate: number) => (calm ? 1 : 1 - Math.exp(-rate * dt))
     const room = active()
+
+    if (!entered) progress(now)
+    if (intro !== null) rise(now)
 
     if (flight) {
       const u = Math.min(1, (now - flight.start) / flight.time)
@@ -550,6 +623,8 @@ function build(): HTMLDialogElement {
       const beat = act ? Math.sin(t * 22) * act.flapping * 0.55 + act.air * 0.75 : 0
       rig!.flap([beat, beat + (act ? act.wave * 1.5 : 0)])
       owl.position.y = calm ? 0 : act ? act.rise * 0.95 : walking ? Math.abs(Math.sin(t * 13)) * 0.16 : Math.sin(t * 2) * 0.012
+      if (intro !== null) owl.position.y += Math.max(0, 1 - Math.max(0, now - intro - 800) / 600) ** 2 * 5
+      owl.visible = entered && (intro === null || now - intro > 800)
       // It looks where it is going; arrived, it turns to the door; otherwise to you.
       const toYou = Math.atan2(camera.position.x - owl.position.x, camera.position.z - owl.position.z)
       const facing = act ? toYou : walking ? Math.atan2(dx, dz) : room && room !== 'hall' ? (ROOMS[room].swing > 0 ? Math.PI * 0.8 : Math.PI * 0.2) : toYou
@@ -578,7 +653,13 @@ function build(): HTMLDialogElement {
     frame()
     daylight()
     settle()
-    last = performance.now()
+    last = opened = performance.now()
+    entered = false
+    intro = null
+    stage.classList.remove('rising')
+    for (const room of rooms.values()) room.scale.setScalar(1)
+    loading.classList.toggle('done', ready && shownFirst)
+    if (ready && shownFirst) enterScene()
     renderer.setAnimationLoop(draw)
   }
   box.addEventListener('close', () => renderer.setAnimationLoop(null))

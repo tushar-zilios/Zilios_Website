@@ -709,3 +709,27 @@ html:not(.js) :is(.theme, .menu-theme) {
 :root[data-theme='dark'] .here img {
   filter: contrast(1.15) saturate(1.35);
 }
+
+/* pressed, and the 3D plan is on its way */
+:is(.here, .menu-map)[aria-busy='true'] {
+  cursor: progress;
+  position: relative;
+}
+:is(.here, .menu-map)[aria-busy='true']::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 9px);
+  left: calc(50% - 9px);
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--sheet);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--ink);
+  animation: busy 0.7s linear infinite;
+}
+@keyframes busy {
+  to {
+    rotate: 360deg;
+  }
+}

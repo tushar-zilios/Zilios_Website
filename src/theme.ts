@@ -4,7 +4,6 @@
  */
 const KEY = 'zef-theme'
 const root = document.documentElement
-const system = matchMedia('(prefers-color-scheme: dark)')
 
 export const isDark = () => root.dataset.theme === 'dark'
 
@@ -42,14 +41,11 @@ export function setDark(dark: boolean): void {
 
 export function theme(): void {
   for (const b of document.querySelectorAll('.theme, .menu-theme')) b.addEventListener('click', () => setDark(!isDark()))
-  // Until someone chooses, the page follows the device.
-  system.addEventListener('change', () => {
-    if (!stored()) paint(system.matches)
-  })
+  // Light until someone chooses dark, whatever the device is set to.
   // A choice made in another tab, or before coming back to this page.
   addEventListener('storage', (e) => {
     if (e.key === KEY && e.newValue) paint(e.newValue === 'dark')
   })
-  addEventListener('pageshow', () => paint(stored() ? stored() === 'dark' : system.matches))
+  addEventListener('pageshow', () => paint(stored() === 'dark'))
   paint(isDark())
 }
