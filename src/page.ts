@@ -1,6 +1,8 @@
+import { inject } from '@vercel/analytics'
 import { board } from './chrome.ts'
 import { $$ } from './dom.ts'
 
+inject()
 board()
 
 /** Inner pages load only the demos they hold. */

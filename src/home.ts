@@ -1,3 +1,4 @@
+import { inject } from '@vercel/analytics'
 import { board, here } from './chrome.ts'
 import { $ } from './dom.ts'
 import { bank, chat, leave } from './demos/afternoon.ts'
@@ -7,6 +8,7 @@ import { keyboard } from './demos/keys.ts'
 import { sale } from './demos/sale.ts'
 import { tasks } from './demos/tasks.ts'
 
+inject()
 board()
 here()
 
