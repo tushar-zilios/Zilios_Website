@@ -1,7 +1,7 @@
 import { site } from '../../site/config.ts'
 import { $, $$ } from '../dom.ts'
 
-const names: Record<string, string> = { accounts: 'Accounts', tracker: 'Tracker', workspace: 'Workspace', people: 'People', zi: 'ZI' }
+const names: Record<string, string> = { accounts: 'Accounts', tracker: 'Tracker', workspace: 'Workspace', zi: 'ZI' }
 
 /** The booking is a sentence with gaps. Nothing leaves the page unless site/config.ts says where to send it. */
 export function request(root: HTMLElement): void {

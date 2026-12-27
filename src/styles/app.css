@@ -20,8 +20,8 @@
   background: #7b5a27;
 }
 .btn-line {
-  background: #fff;
-  box-shadow: inset 0 0 0 1px #cfc7be;
+  background: var(--sheet);
+  box-shadow: inset 0 0 0 1px var(--line-cfc7be);
   color: var(--a-text);
 }
 .btn-line:hover {
@@ -71,29 +71,29 @@
   border-radius: 6px;
 }
 .pill.pending {
-  background: #fdf0dc;
-  color: #92400e;
+  background: var(--bg-fdf0dc);
+  color: var(--fg-92400e);
 }
 .pill.ongoing {
-  background: #e4ecfd;
-  color: #1d4ed8;
+  background: var(--bg-e4ecfd);
+  color: var(--fg-1d4ed8);
 }
 .pill.review {
-  background: #efe8fd;
-  color: #6d28d9;
+  background: var(--bg-efe8fd);
+  color: var(--fg-6d28d9);
 }
 .pill.closed,
 .pill.approved {
-  background: #e3f3e4;
-  color: #256a29;
+  background: var(--bg-e3f3e4);
+  color: var(--fg-256a29);
 }
 .pill.blocked {
-  background: #f8e6df;
-  color: #7c2d12;
+  background: var(--bg-f8e6df);
+  color: var(--fg-7c2d12);
 }
 .pill.away {
-  background: #ddf4ec;
-  color: #11694f;
+  background: var(--bg-ddf4ec);
+  color: var(--fg-11694f);
 }
 .dot {
   width: 9px;
@@ -122,16 +122,16 @@
   font: 600 14px/1 var(--app);
   font-variant-numeric: tabular-nums;
   background:
-    radial-gradient(closest-side, #fff 78%, transparent 79% 100%),
-    conic-gradient(var(--a-gold) calc(var(--p) * 1%), #ece6df 0);
+    radial-gradient(closest-side, var(--sheet) 78%, transparent 79% 100%),
+    conic-gradient(var(--a-gold) calc(var(--p) * 1%), var(--bg-ece6df) 0);
 }
 kbd {
   display: inline-block;
   font: 600 0.82em/1 var(--app);
   padding: 0.36em 0.5em;
   border-radius: 4px;
-  background: #fff;
-  color: #000;
+  background: var(--sheet);
+  color: var(--ink);
   box-shadow: 0 0 0 1.5px var(--ink);
 }
 
@@ -166,13 +166,13 @@ p kbd {
   height: 26px;
   border-radius: 6px;
   background: var(--a-ink);
-  color: #fff;
+  color: var(--sheet);
   font-size: 13px;
 }
 .dash-group {
   font-size: 11.5px;
   font-weight: 600;
-  color: #79695c;
+  color: var(--fg-79695c);
   margin: 15px 9px 5px;
 }
 .dash-side li {
@@ -184,14 +184,14 @@ p kbd {
   font-weight: 500;
 }
 .dash-side .on {
-  background: #f5f1ec;
+  background: var(--bg-f5f1ec);
   color: var(--a-text);
 }
 .dash-side .on .i {
   color: var(--a-gold);
 }
 .dash-main {
-  background: linear-gradient(180deg, #fff, #fdfcfa);
+  background: linear-gradient(180deg, var(--sheet), var(--bg-fdfcfa));
 }
 .dash-top {
   height: 56px;
@@ -265,7 +265,7 @@ p kbd {
   border: 1px solid var(--a-line);
   border-radius: 14px;
   padding: 16px 18px 12px;
-  background: #fff;
+  background: var(--sheet);
 }
 .card b.card-name {
   display: block;
@@ -353,7 +353,7 @@ p kbd {
 }
 .tabs button {
   border: 0;
-  background: #fff;
+  background: var(--sheet);
   padding: 11px 18px 8px;
   font-weight: 500;
   font-size: 17px;
@@ -364,7 +364,7 @@ p kbd {
 }
 .tabs button[aria-selected='true'] {
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
 }
 @media (max-width: 700px) {
   .tabs button {

@@ -69,11 +69,11 @@
   background: var(--c);
 }
 .ev.timed {
-  background: #fff;
+  background: var(--sheet);
   color: var(--a-text);
   box-shadow:
     inset 4px 0 0 var(--c),
-    inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, #fff);
+    inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, var(--sheet));
 }
 .ev time {
   color: var(--a-muted);
@@ -157,15 +157,15 @@
   gap: 22px;
   margin-top: 64px;
   padding: 22px;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--wall);
   background: var(--workspace);
 }
 .sheets li {
   position: relative;
   min-height: 268px;
   padding: 24px 18px 20px;
-  background: #fff;
-  border: 2px solid var(--ink);
+  background: var(--sheet);
+  border: 2px solid var(--wall);
   clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 0 100%);
   font-size: 17px;
   line-height: 1.34;
@@ -179,7 +179,7 @@
   width: 36px;
   height: 36px;
   background: linear-gradient(45deg, var(--c) calc(50% - 3px), var(--ink) 0);
-  border: 2px solid var(--ink);
+  border: 2px solid var(--wall);
   border-width: 0 0 2px 2px;
 }
 .sheets b {
@@ -227,12 +227,12 @@
   height: auto;
 }
 .scene .pod-room {
-  fill: #fff;
+  fill: var(--sheet);
   stroke-width: 14;
   stroke-linejoin: miter;
 }
 .pod .opening {
-  stroke: #fff;
+  stroke: var(--sheet);
 }
 .pod-leaf {
   transform-origin: 433px 147px;
@@ -273,8 +273,8 @@
 .lob-live {
   font-size: 13px;
   font-weight: 600;
-  color: #b3261e;
-  background: #fdecea;
+  color: var(--fg-b3261e);
+  background: var(--bg-fdecea);
   border-radius: 6px;
   padding: 5px 10px;
 }
@@ -312,7 +312,7 @@
 .sketch {
   margin-top: 50px;
   background: #fff;
-  border: var(--w) solid var(--ink);
+  border: var(--w) solid var(--wall);
 }
 .sketch canvas {
   display: block;

@@ -9,10 +9,10 @@
   pointer-events: none;
 }
 .in-accounts {
-  --lay: linear-gradient(#000 1px, transparent 1px) 0 0 / 44px 44px, linear-gradient(90deg, #000 1px, transparent 1px) 0 0 / 44px 44px;
+  --lay: linear-gradient(var(--ink) 1px, transparent 1px) 0 0 / 44px 44px, linear-gradient(90deg, var(--ink) 1px, transparent 1px) 0 0 / 44px 44px;
 }
 .in-tracker {
-  --lay: linear-gradient(#000 1px, transparent 1px) 0 0 / 100% 22px, linear-gradient(90deg, #000 1px, transparent 1px) 0 0 / 130px 44px, linear-gradient(90deg, transparent 65px, #000 65px 66px, transparent 66px) 0 22px / 130px 44px;
+  --lay: linear-gradient(var(--ink) 1px, transparent 1px) 0 0 / 100% 22px, linear-gradient(90deg, var(--ink) 1px, transparent 1px) 0 0 / 130px 44px, linear-gradient(90deg, transparent 65px, var(--ink) 65px 66px, transparent 66px) 0 22px / 130px 44px;
 }
 .in-workspace {
   --lay: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' fill='none' stroke='%23000'%3E%3Cpath d='M0 12h36M12 24h36M24 36h24M0 36h12M0 0h24M36 0h12M12 0v24M24 12v24M36 24v24M0 24v24M48 0v12'/%3E%3C/svg%3E") 0 0 / 48px;
@@ -21,13 +21,13 @@
   --lay: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='42' height='72.750' fill='none' stroke='%23000'%3E%3Cpath d='M21 0v12.125L0 24.250v24.250l21 12.125v12.125M21 12.125l21 12.125v24.250L21 60.625'/%3E%3C/svg%3E") 0 0 / 42px 72.750px;
 }
 .in-zi {
-  --lay: radial-gradient(#000 1.300px, transparent 1.700px) 0 0 / 22px 22px;
+  --lay: radial-gradient(var(--ink) 1.300px, transparent 1.700px) 0 0 / 22px 22px;
 }
 
 .scene {
   overflow: visible;
-  fill: #fff;
-  stroke: #000;
+  fill: var(--sheet);
+  stroke: var(--ink);
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -85,7 +85,7 @@
 }
 /* the hole a door leaves in a partition */
 .scene .opening {
-  stroke: var(--floor, #fff);
+  stroke: var(--floor, var(--sheet));
   stroke-width: 16;
   stroke-linecap: butt;
 }

@@ -1,17 +1,11 @@
 import { $, el, still } from '../dom.ts'
 
-type Layer = 'zef' | 'google' | 'leave' | 'wfh' | 'birthday' | 'anniversary' | 'shift' | 'milestone' | 'holiday'
+type Layer = 'zef' | 'google' | 'holiday'
 
-/** The nine calendar sources that work in Zef today, in the order of its filter. */
+/** The calendar sources shown here, in the order of its filter. */
 const layers: [id: Layer, label: string, colour: string][] = [
   ['zef', 'Zef events', '#8a6424'],
   ['google', 'Google Calendar', '#2f5d9b'],
-  ['leave', 'Leave', '#1c7d5b'],
-  ['wfh', 'Work from home', '#1d6a78'],
-  ['birthday', 'Birthdays', '#b0386d'],
-  ['anniversary', 'Work anniversaries', '#7b4aa0'],
-  ['shift', 'Shifts', '#5b5148'],
-  ['milestone', 'HR milestones', '#a8452f'],
   ['holiday', 'Holidays', '#8a1f1f'],
 ]
 
@@ -26,13 +20,6 @@ interface Item {
 /** Monday 25 to Friday 29 January 2027. */
 const items: Item[] = [
   { layer: 'holiday', day: 2, text: 'Republic Day' },
-  { layer: 'leave', day: 4, span: 2, text: 'Kabir on leave' },
-  { layer: 'wfh', day: 1, text: 'Ben works from home' },
-  { layer: 'birthday', day: 3, text: 'Meera’s birthday' },
-  { layer: 'anniversary', day: 5, text: 'Asha, 4 years here' },
-  { layer: 'milestone', day: 4, text: 'Dev, probation review' },
-  { layer: 'shift', day: 1, text: 'Meera, morning shift' },
-  { layer: 'shift', day: 3, text: 'Meera, general shift' },
   { layer: 'zef', day: 1, time: '9:15', text: 'Stand-up' },
   { layer: 'zef', day: 3, time: '16:00', text: 'Harbour Cafe review' },
   { layer: 'zef', day: 4, time: '11:00', text: 'Sprint planning' },
@@ -104,15 +91,11 @@ export function week(root: HTMLElement): void {
     const has = (l: Layer) => on.has(l)
     say.textContent = !on.size
       ? 'Nothing is switched on, so the week looks free. It is not.'
-      : has('holiday') && has('leave')
-        ? 'Now you can see it: Tuesday is a holiday and Kabir is away from Thursday, so Wednesday is the day to meet.'
-        : has('leave')
-          ? 'Kabir is on leave from Thursday, so sprint planning needs another day.'
-          : has('holiday')
-            ? 'Tuesday is Republic Day. The week has four working days.'
-            : on.size === 1 && has('zef')
-              ? 'Meetings only. Switch on leave and holidays before you plan anything.'
-              : `${on.size} of ${layers.length} layers are on.`
+      : has('holiday')
+        ? 'Tuesday is Republic Day. The week has four working days.'
+        : on.size === 1 && has('zef')
+          ? 'Meetings only. Switch on holidays before you plan anything.'
+          : `${on.size} of ${layers.length} layers are on.`
   }
   place()
   tell()

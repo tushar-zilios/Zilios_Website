@@ -71,14 +71,12 @@ const longTable = (x: number, y: number, w: number, h: number, seats: number) =>
 export const plans: Record<string, () => string> = {
   /* home, one per room */
   'home-accounts': () =>
-    svg(210, 132, chair(74, 100, 180) + box(16, 32, 128, 48) + box(144, 32, 40, 92) + laptop(74, 56) + papers(118, 56, 8) + papers(164, 74, -6) + papers(166, 82, 10) + person('kabir', 74, 101)),
+    svg(210, 132, chair(74, 100, 180) + box(16, 32, 128, 48) + box(144, 32, 40, 92) + goal(80, 56) + laptop(74, 56) + papers(118, 56, 8) + papers(164, 74, -6) + papers(166, 82, 10) + person('kabir', 74, 101)),
   'home-godown': () => stack(3, 6, 31, 33, goal(31, 17)),
   'godown-40': () => stack(10, 4, 46, 44),
   'home-tracker': () =>
     svg(262, 136, goal(131, 67) + longTable(16, 38, 230, 58, 4) + laptop(103, 54, 180) + laptop(160, 81) + papers(212, 66, 12) + person('asha', 102, 28) + person('meera', 160, 107)),
   'home-workspace': () => svg(176, 168, goal(88, 84) + roundTable(88, 84, 42, 6) + papers(80, 76, -14) + laptop(100, 98, -30) + person('ben', 139, 113, 120)),
-  'home-people': () =>
-    svg(196, 128, `<path d="M20 116V52a28 28 0 0 1 28-28h92v28H56a8 8 0 0 0-8 8v56z"/>` + chair(92, 72, 180) + laptop(92, 38) + plant(136, 98, 18) + person('dev', 92, 74)),
   'home-zi': () => svg(120, 120, round(60, 60, 52) + `<path class="spark" d="M60 26l9.500 24.500L94 60l-24.500 9.500L60 94l-9.500-24.500L26 60l24.500-9.500z"/>`),
   'home-hall': () => svg(150, 48, box(4, 8, 100, 32, 5) + '<path d="M37 8v32M71 8v32"/>' + plant(130, 24, 18)),
 
@@ -110,15 +108,6 @@ export const plans: Record<string, () => string> = {
       roundTable(300, 262, 128, 8) + papers(256, 214, -18) + laptop(300, 352) + laptop(390, 262, -90) + papers(338, 214, 24) + laptop(210, 262, 90) +
         box(566, 150, 22, 224) + plant(74, 78, 30) + plant(600, 466, 26) + box(26, 376, 78, 128, 14) + '<path d="M90 392H42v96h48M42 440h48"/>' +
         person('asha', 300, 408) + person('kabir', 446, 262, 90) + person('meera', 403, 159, 45) + person('ben', 154, 262, 90),
-    ),
-  people: () =>
-    svg(
-      640, 520,
-      `<path d="M70 250V120a60 60 0 0 1 60-60h190v62H146a14 14 0 0 0-14 14v114z"/>` + chair(232, 146, 180) + laptop(232, 92) + papers(98, 190) +
-        [0, 1, 2, 3, 4].map((i) => box(60 + i * 62, 430, 54, 62)).join('') +
-        [0, 1, 2, 3, 4].map((i) => `<path d="M${76 + i * 62} 444h22"/>`).join('') +
-        box(440, 324, 144, 78, 14) + `<path d="M456 388V340h112v48M512 340v48"/>` + plant(596, 442, 28) + plant(400, 78, 24) + chair(480, 180) + chair(540, 180) + chair(600, 180) +
-        person('dev', 232, 148) + person('asha', 482, 362) + person('ben', 330, 330, 20) + person('kabir', 400, 306, -16),
     ),
   zi: () =>
     svg(

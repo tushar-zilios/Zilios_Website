@@ -1,6 +1,6 @@
 import { inr, statement } from '../books.ts'
 import { change, day, onChange } from '../day.ts'
-import { $, $$, el } from '../dom.ts'
+import { $, el } from '../dom.ts'
 
 /** 1:15. A marked word in a chat message opens a small event form; the event lands on four calendars. */
 export function chat(section: HTMLElement): void {
@@ -34,30 +34,6 @@ export function chat(section: HTMLElement): void {
     $('.what', made)!.textContent = day.meeting
     made.hidden = false
     made.focus({ preventScroll: true })
-  })
-}
-
-/** 3:20. One approval, and the four places that needed to know. */
-export function leave(section: HTMLElement): void {
-  const box = $('.leave', section)!
-  const pill = $('[data-leave=pill]', section)!
-  const approve = $<HTMLButtonElement>('[data-leave=approve]', section)!
-  const undo = $<HTMLButtonElement>('[data-leave=undo]', section)!
-  approve.addEventListener('click', () => {
-    change((d) => { d.leaveApproved = true })
-    undo.focus({ preventScroll: true })
-  })
-  undo.addEventListener('click', () => {
-    change((d) => { d.leaveApproved = false })
-    approve.focus({ preventScroll: true })
-  })
-  onChange(() => {
-    box.classList.toggle('approved', day.leaveApproved)
-    pill.textContent = day.leaveApproved ? 'Approved' : 'Pending'
-    pill.className = `pill ${day.leaveApproved ? 'approved' : 'pending'}`
-    approve.hidden = day.leaveApproved
-    undo.hidden = !day.leaveApproved
-    for (const m of $$('[data-meeting]', section)) m.textContent = day.meeting
   })
 }
 

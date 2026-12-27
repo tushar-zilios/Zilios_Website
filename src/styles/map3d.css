@@ -1,0 +1,253 @@
+/* The building in 3D, over the page. */
+.map {
+  width: min(1500px, 100vw - 32px);
+  height: min(940px, 100dvh - 32px);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: var(--w) solid var(--wall);
+  background: var(--paper);
+  color: var(--ink);
+}
+.map[open] {
+  display: flex;
+  flex-direction: column;
+}
+.map::backdrop {
+  background: rgb(0 0 0 / 0.65);
+}
+.map-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px 12px;
+  border-bottom: 2px solid var(--ink);
+  line-height: 1.25;
+}
+.map-bar b {
+  display: block;
+  font-size: 24px;
+  font-stretch: 120%;
+  font-weight: 500;
+}
+.map-bar span {
+  font-size: 15px;
+}
+.map-close {
+  flex: none;
+  min-height: 42px;
+  padding: 2px 16px 0;
+  border: 0;
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.map-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--street);
+}
+.map canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.map-label {
+  position: absolute;
+  translate: -50% -50%;
+  padding: 6px 11px 4px;
+  border: 2.5px solid var(--ink);
+  background: var(--sheet);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.map-label.on,
+.map-label:hover {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.map-wait {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 64px;
+  text-align: center;
+  pointer-events: none;
+}
+.map-stage {
+  transition: background-color 0.6s;
+}
+.map-stage.night {
+  background: #161926;
+}
+.map-stage.night .map-wait {
+  color: #fff;
+}
+/* what is in the room that is awake */
+.map-card {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: min(270px, calc(100% - 28px));
+  padding: 14px 16px 16px;
+  border: 2.5px solid var(--ink);
+  background: var(--sheet);
+  line-height: 1.3;
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgb(0 0 0 / 0.22);
+  /* out of sight until a room is awake */
+  opacity: 0;
+  visibility: hidden;
+  translate: -14px 0;
+  scale: 0.97;
+  transform-origin: top left;
+  transition:
+    opacity 0.28s ease,
+    translate 0.45s var(--ease),
+    scale 0.45s var(--ease),
+    visibility 0s 0.45s;
+}
+.map-card.show {
+  opacity: 1;
+  visibility: visible;
+  translate: none;
+  scale: 1;
+  transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-card {
+    transition: none;
+  }
+}
+.map-card b {
+  display: block;
+  font-size: 24px;
+  font-weight: 500;
+  font-stretch: 120%;
+}
+.map-card p {
+  margin: 4px 0 8px;
+  font-size: 16px;
+}
+.map-card ul {
+  padding: 0;
+  font-size: 15px;
+}
+.map-card li {
+  padding: 5px 0 4px;
+  border-top: 1px solid var(--rule);
+}
+.map-open {
+  display: block;
+  margin-top: 10px;
+  padding: 10px 12px 8px;
+  background: var(--ink);
+  color: var(--on-ink);
+  text-align: center;
+  text-decoration: none;
+}
+.map-tools {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  display: flex;
+  justify-content: safe center;
+  gap: 6px;
+  padding-inline: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.map-tools button {
+  flex: none;
+  min-height: 38px;
+  padding: 3px 13px 0;
+  border: 2px solid var(--ink);
+  background: var(--sheet);
+  font-size: 15px;
+}
+.map-tools button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.map-tools .map-extra {
+  border-color: var(--gold);
+}
+.map-tools .map-extra:first-of-type {
+  margin-left: 10px;
+}
+.map.flat :is(.map-tools, .map-card) {
+  display: none;
+}
+@media (max-width: 700px) {
+  .map-card {
+    top: auto;
+    bottom: 68px;
+    translate: 0 14px;
+    transform-origin: bottom left;
+    padding: 10px 14px 12px;
+  }
+  .map-card ul {
+    display: none;
+  }
+}
+
+/* without 3D, a plain list of the rooms */
+.map.flat canvas {
+  display: none;
+}
+.map.flat .map-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 24px;
+}
+.map.flat .map-label {
+  position: static;
+  translate: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .map[open] {
+    animation: map-in 0.35s var(--ease);
+  }
+}
+@keyframes map-in {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+.map-say {
+  position: absolute;
+  z-index: 2;
+  width: max-content;
+  max-width: min(15em, 70%);
+  translate: -50% -100%;
+  padding: 8px 13px 6px;
+  border: 2.5px solid var(--ink);
+  background: var(--sheet);
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.85;
+  transition:
+    opacity 0.2s,
+    scale 0.35s var(--ease);
+}
+.map-say.on {
+  opacity: 1;
+  scale: 1;
+}

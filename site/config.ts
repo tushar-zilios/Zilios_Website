@@ -30,7 +30,6 @@ export const site = {
     accounts: { starter: null, team: null, business: null },
     tracker: { starter: null, team: null, business: null },
     workspace: { starter: null, team: null, business: null },
-    people: { starter: null, team: null, business: null },
     zi: { starter: null, team: null, business: null },
   } as Record<string, Record<'starter' | 'team' | 'business', number | null>>,
 }
@@ -45,7 +44,7 @@ export const pages: Record<string, PageMeta> = {
   index: {
     title: 'Zef: the whole business, under one roof',
     description:
-      'Zef is one app for running a business: accounts, GST, stock, payroll, tasks, calendar, chat, mail and files. What you enter in one room is already there in the others.',
+      'Zef is one app for running a business: accounts, GST, stock, tasks, calendar, chat, mail and files. What you enter in one room is already there in the others.',
   },
   accounts: {
     title: 'Accounts in Zef: enter it once',
@@ -60,17 +59,12 @@ export const pages: Record<string, PageMeta> = {
   workspace: {
     title: 'Workspace in Zef: talk where the work is',
     description:
-      'Calendar, messages, calls, your existing mailbox, files, documents and whiteboards in one place, with tasks and leave showing up inside them.',
-  },
-  people: {
-    title: 'People in Zef: know who is in before you ask',
-    description:
-      'Employee records, attendance, leave, shifts, hiring, reviews and monthly payroll, with a self-service area for each person.',
+      'Calendar, messages, calls, your existing mailbox, files, documents and whiteboards in one place, with tasks showing up inside them.',
   },
   zi: {
-    title: 'ZI in Zef: ask for it in a sentence',
+    title: 'ZI in Zef: one assistant for the whole platform',
     description:
-      'ZI drafts tasks, emails and slides, reads bills from a photo and runs your task list on request. The Zef MCP server lets other AI tools work with Zef too.',
+      'ZI works across Zef: it reads bills from a photo, runs your task list and drafts tasks, emails and slides. The Zef MCP server lets other AI tools in too.',
   },
   pricing: {
     title: 'What Zef costs',

@@ -62,7 +62,6 @@ export function tally(section: HTMLElement): void {
     set('sale', `${inv.qty} ${inv.qty === 1 ? 'chair' : 'chairs'}`)
     set('total', inr(inv.total))
     set('meeting', day.meetingMade ? 'you made from a sentence' : 'Ben made from a sentence')
-    set('leave', day.leaveApproved ? 'you approved' : 'Asha approved')
     set('bank', `${day.matched.size || statement.length} of ${statement.length}`)
     set('matcher', day.matched.size ? 'you matched' : 'Kabir matched')
     set('trial', inr(trialBalance(vouchers()).debit))

@@ -1,0 +1,120 @@
+/* The owl lives on the floor of whichever room the story has reached. */
+.owl,
+.owl-shadow,
+.owl-say {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+.owl {
+  z-index: 32;
+}
+.owl-shadow {
+  z-index: 31;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.34), rgb(0 0 0 / 0));
+}
+/* what it says: a slip of paper like the ones in the plan */
+.owl-say {
+  z-index: 33;
+  width: max-content;
+  max-width: 15em;
+  background: var(--sheet);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  padding: 8px 13px 6px;
+  font-size: 15.5px;
+  line-height: 1.3;
+  font-weight: 500;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.owl-say.on {
+  opacity: 1;
+}
+@media (max-width: 700px) {
+  .owl-say {
+    font-size: 13px;
+    max-width: 12.5em;
+    padding: 6px 9px 4px;
+  }
+}
+@media print {
+  .owl,
+  .owl-shadow,
+  .owl-say {
+    display: none;
+  }
+}
+
+/* a door the owl minds swings when the owl is there, not with the scroll */
+.room.owl-door::after {
+  animation: none;
+  transform: rotate(-90deg);
+  transition: transform 0.45s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.room.owl-door.entered::after {
+  transform: none;
+}
+@media print {
+  .room.owl-door::after {
+    transform: none;
+  }
+}
+
+.owl-pet {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 34;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.owl-bit {
+  position: absolute;
+  z-index: 35;
+  pointer-events: none;
+  color: var(--gold);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 0 3px var(--sheet);
+}
+.owl-bit.love {
+  color: #e2607a;
+}
+.owl-bit.tick {
+  color: var(--ok);
+}
+
+/* in your hand it is above everything, and nothing on the page gets selected */
+html.owl-held {
+  cursor: grabbing;
+  user-select: none;
+}
+html.owl-held .owl-pet {
+  cursor: grabbing;
+}
+html.owl-held :is(.owl, .owl-say, .owl-pet) {
+  z-index: 70;
+}
+
+/* what circles its head when it has been shaken too far */
+.owl-star {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 35;
+  opacity: 0;
+  pointer-events: none;
+  color: var(--gold);
+  font-size: 18px;
+  line-height: 1;
+}

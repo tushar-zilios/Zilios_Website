@@ -5,7 +5,6 @@ export const day = {
   sale: { qty: 2, customer: 'kaveri' } as Sale,
   meeting: 'Site meeting at Kaveri',
   meetingMade: false,
-  leaveApproved: false,
   matched: new Set<number>(),
 }
 

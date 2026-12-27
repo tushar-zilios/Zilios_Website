@@ -6,14 +6,14 @@
   isolation: isolate;
   display: grid;
   gap: var(--w);
-  background: var(--ink);
+  background: var(--wall);
   min-height: calc(100svh - var(--head) - var(--w));
   grid-template-columns: minmax(0, 7.6fr) minmax(0, 4.1fr) minmax(0, 1.75fr) minmax(0, 1.2fr) minmax(0, 3.2fr);
   grid-template-rows: minmax(300px, 1fr) clamp(56px, 9svh, 92px) minmax(300px, 1fr);
   grid-template-areas:
     'hall accounts godown tracker tracker'
     'hall way way way way'
-    'hall people space space zi';
+    'hall space space zi zi';
 }
 .hall {
   grid-area: hall;
@@ -77,9 +77,6 @@
 .unit-space {
   grid-area: space;
 }
-.unit-people {
-  grid-area: people;
-}
 .unit-zi {
   grid-area: zi;
 }
@@ -92,7 +89,7 @@
   pointer-events: none;
 }
 .unit-godown {
-  --lay: repeating-linear-gradient(135deg, #000 0 1px, transparent 1px 13px);
+  --lay: repeating-linear-gradient(135deg, var(--ink) 0 1px, transparent 1px 13px);
 }
 
 .unit > a {
@@ -139,13 +136,13 @@
   padding: 2px 15px 0;
   border: 0;
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
   font-size: 16px;
   font-weight: 500;
   white-space: nowrap;
 }
 .act:hover {
-  background: #3a3a3a;
+  background: var(--ink-hover);
 }
 .unit-accounts .act,
 .unit-tracker .act {
@@ -175,10 +172,6 @@
   right: calc(24px * var(--s));
   top: 29%;
 }
-.unit-people .scene {
-  right: calc(26px * var(--s));
-  top: 38%;
-}
 .unit-space .scene {
   right: calc(24px * var(--s));
   top: 27%;
@@ -205,7 +198,7 @@
   width: var(--d);
   height: calc(var(--w) + 2px);
   left: var(--at, 40%);
-  background: linear-gradient(var(--floor, #fff) 0 0);
+  background: linear-gradient(var(--floor, var(--sheet)) 0 0);
 }
 .gap::before,
 .gap::after {
@@ -216,12 +209,12 @@
 .gap::before {
   width: 4px;
   height: var(--d);
-  background: var(--ink);
+  background: var(--wall);
 }
 .gap::after {
   width: var(--d);
   height: var(--d);
-  border: 1.25px solid var(--ink);
+  border: 1.25px solid var(--wall);
   border-width: 0 1.25px 1.25px 0;
   border-radius: 0 0 100% 0;
 }
@@ -284,7 +277,7 @@
   stroke-linecap: round;
 }
 .route .case {
-  stroke: #fff;
+  stroke: var(--sheet);
   stroke-width: 10;
 }
 .route .line {
@@ -293,13 +286,13 @@
 }
 .route circle {
   fill: var(--gold);
-  stroke: #fff;
+  stroke: var(--sheet);
   stroke-width: 3;
 }
 .slip-note {
   position: absolute;
   z-index: 6;
-  background: #fff;
+  background: var(--sheet);
   font-size: clamp(15px, 1.02vw, 24px);
   line-height: 1.22;
   font-weight: 500;
@@ -340,7 +333,7 @@
       'hall hall hall'
       'accounts way tracker'
       'godown way space'
-      'people way zi';
+      'godown way zi';
   }
   .unit-space {
     grid-area: 3 / 3 / 4 / 4;

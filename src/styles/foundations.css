@@ -73,6 +73,50 @@
   --ink: #000;
   --ink-soft: rgb(0 0 0 / 0.7);
   --paper: #fff;
+  --sheet: #fff;
+  --on-ink: #fff;
+  --ink-hover: #3a3a3a;
+  --wall: #000;
+  --bg-b9ab9c: #b9ab9c;
+  --bg-c9cac6: #c9cac6;
+  --bg-ddf4ec: #ddf4ec;
+  --bg-e3f3e4: #e3f3e4;
+  --bg-e4ecfd: #e4ecfd;
+  --bg-ece6df: #ece6df;
+  --bg-efe8fd: #efe8fd;
+  --bg-f0d9a8: #f0d9a8;
+  --bg-f1ece5: #f1ece5;
+  --bg-f1eff5: #f1eff5;
+  --bg-f3e3c3: #f3e3c3;
+  --bg-f4f1ed: #f4f1ed;
+  --bg-f5f1ec: #f5f1ec;
+  --bg-f6e7c8: #f6e7c8;
+  --bg-f7f4f0: #f7f4f0;
+  --bg-f8e6df: #f8e6df;
+  --bg-f8edd8: #f8edd8;
+  --bg-fdecea: #fdecea;
+  --bg-fdeceb: #fdeceb;
+  --bg-fdf0dc: #fdf0dc;
+  --bg-fdfcfa: #fdfcfa;
+  --bg-fff7e8: #fff7e8;
+  --fg-11694f: #11694f;
+  --fg-1d4ed8: #1d4ed8;
+  --fg-256a29: #256a29;
+  --fg-6b6b6b: #6b6b6b;
+  --fg-6d28d9: #6d28d9;
+  --fg-6e4c12: #6e4c12;
+  --fg-6e6e6e: #6e6e6e;
+  --fg-79695c: #79695c;
+  --fg-7a5518: #7a5518;
+  --fg-7a5a24: #7a5a24;
+  --fg-7c2d12: #7c2d12;
+  --fg-92400e: #92400e;
+  --fg-b3261e: #b3261e;
+  --line-b9ab9c: #b9ab9c;
+  --line-c9c9c9: #c9c9c9;
+  --line-cfc7be: #cfc7be;
+  --line-d9b566: #d9b566;
+  --line-e6e0d9: #e6e0d9;
   --street: #e8e9e6;
   --rule: rgb(0 0 0 / 0.2);
   --gold: #d79a1c;
@@ -105,6 +149,79 @@
   --w: clamp(8px, 0.95vw, 16px);
   --dw: clamp(58px, 7vw, 108px);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* after dark: the same plan, drawn light on a night sheet. The switch in the bar sets data-theme. */
+:root {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #efece5;
+  --ink-soft: rgb(239 236 229 / 0.74);
+  --paper: #15161b;
+  --sheet: #1c1e25;
+  --on-ink: #15161b;
+  --ink-hover: #cfccc5;
+  --wall: #8589a0;
+  --street: #0c0d10;
+  --rule: rgb(239 236 229 / 0.2);
+  --gold-ink: #e7b75a;
+  --accounts: #35794b;
+  --tracker: #2a6ea6;
+  --workspace: #86660f;
+  --people: #a4523a;
+  --zi: #6d4fb8;
+  --a-canvas: #1c1e25;
+  --a-soft: #23252d;
+  --a-line: #353844;
+  --a-text: #e8e6e3;
+  --a-muted: #a7aab2;
+  --a-gold: #c7a26a;
+  --a-ink: #e8dccf;
+  --ok: #6fbf73;
+  --warn: #e0914a;
+  --bad: #ef7b72;
+  --bg-b9ab9c: #73573b;
+  --bg-c9cac6: #53554f;
+  --bg-ddf4ec: #1f674e;
+  --bg-e3f3e4: #1f6424;
+  --bg-e4ecfd: #1c315e;
+  --bg-ece6df: #664824;
+  --bg-efe8fd: #301c5c;
+  --bg-f0d9a8: #80662d;
+  --bg-f1ece5: #64461f;
+  --bg-f1eff5: #332157;
+  --bg-f3e3c3: #755b24;
+  --bg-f4f1ed: #594021;
+  --bg-f5f1ec: #5e401c;
+  --bg-f6e7c8: #705823;
+  --bg-f7f4f0: #5a401d;
+  --bg-f8e6df: #62311f;
+  --bg-f8edd8: #674e1f;
+  --bg-fdecea: #5a221d;
+  --bg-fdeceb: #5b201b;
+  --bg-fdf0dc: #62491e;
+  --bg-fdfcfa: #534018;
+  --bg-fff7e8: #5a431d;
+  --fg-11694f: #89e6cb;
+  --fg-1d4ed8: #89a2e6;
+  --fg-256a29: #95da99;
+  --fg-6b6b6b: #b8b8b8;
+  --fg-6d28d9: #ad89e6;
+  --fg-6e4c12: #e6c489;
+  --fg-6e6e6e: #b8b8b8;
+  --fg-79695c: #c1b7ae;
+  --fg-7a5518: #e6c389;
+  --fg-7a5a24: #dec291;
+  --fg-7c2d12: #e6a189;
+  --fg-92400e: #e6ac89;
+  --fg-b3261e: #e68e89;
+  --line-b9ab9c: #5a4d3f;
+  --line-c9c9c9: #4c4c4c;
+  --line-cfc7be: #584d41;
+  --line-d9b566: #675732;
+  --line-e6e0d9: #5c4e3d;
+  --gold: #f0ad1f;
 }
 .in-accounts {
   --floor: var(--accounts);
@@ -145,7 +262,7 @@ html {
   height: 14px;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--ink);
+  background: var(--wall);
   border: 4px solid transparent;
   background-clip: content-box;
 }
@@ -155,7 +272,7 @@ html {
 /* Chrome ignores the rules above wherever scrollbar-color is set */
 @supports not selector(::-webkit-scrollbar) {
   * {
-    scrollbar-color: #000 transparent;
+    scrollbar-color: var(--ink) transparent;
   }
 }
 body {
@@ -238,7 +355,7 @@ table {
   top: -60px;
   z-index: 60;
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
   padding: 12px 18px;
 }
 .skip:focus {
@@ -261,10 +378,10 @@ table {
 }
 .btn-ink {
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
 }
 .btn-ink:hover {
-  background: #3a3a3a;
+  background: var(--ink-hover);
 }
 .btn-big {
   min-height: 62px;
@@ -298,8 +415,8 @@ html:not(.js)
   top: 0;
   z-index: 40;
   height: var(--head);
-  background: #fff;
-  border-bottom: var(--w) solid var(--ink);
+  background: var(--sheet);
+  border-bottom: var(--w) solid var(--wall);
   box-sizing: content-box;
   display: flex;
   align-items: center;
@@ -348,31 +465,38 @@ html:not(.js)
 .signin {
   padding: 9px 13px 7px;
 }
-/* a small copy of the plan; the room you are in is filled */
+/* the plan in 3D: the room you are in is coloured, and pressing it opens the model */
 .here {
-  display: grid;
-  grid-template: repeat(2, 1fr) / 11px 13px 13px 9px;
-  gap: 2px;
-  width: 58px;
-  height: 36px;
+  flex: none;
+  width: 100px;
   padding: 2px;
-  background: var(--ink);
+  border: 0;
+  background: none;
+  transition: translate 0.25s var(--ease), scale 0.25s var(--ease);
 }
-.here i {
-  background: #fff;
-  transition: background-color 0.3s;
+.here img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* lifts the pale rooms off the white bar */
+  filter: contrast(1.15) saturate(1.3);
 }
-.here i:first-child {
-  grid-row: 1 / 3;
+@media (max-width: 700px) {
+  .board .here {
+    display: none;
+  }
 }
-.here i:nth-child(3) {
-  grid-column: 3 / 5;
+.here:hover {
+  translate: 0 -2px;
+  scale: 1.08;
 }
-.here .on {
-  background: var(--floor, var(--gold));
+html:not(.js) :is(.here, .menu-map) {
+  display: none;
 }
 .menu-button,
-.menu-signin {
+.menu-signin,
+.menu-map,
+.menu-theme {
   display: none;
 }
 @media (max-width: 1080px) {
@@ -393,8 +517,8 @@ html:not(.js)
     display: none;
     position: absolute;
     inset: calc(100% + var(--w)) 0 auto;
-    background: #fff;
-    border-bottom: var(--w) solid var(--ink);
+    background: var(--sheet);
+    border-bottom: var(--w) solid var(--wall);
   }
   .board nav.open {
     display: block;
@@ -410,13 +534,26 @@ html:not(.js)
     font-stretch: 118%;
     letter-spacing: -0.02em;
     padding: 13px var(--gut) 9px;
-    border-bottom: 2px solid var(--ink);
+    border-bottom: 2px solid var(--wall);
   }
   .board nav li a {
-    background: var(--floor, #fff);
+    background: var(--floor, var(--sheet));
   }
   .board nav .menu-signin {
     border: 0;
+  }
+  .board nav :is(.menu-map, .menu-theme) {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: 0;
+    border-bottom: 2px solid var(--wall);
+    font-size: 27px;
+    font-weight: 450;
+    font-stretch: 118%;
+    letter-spacing: -0.02em;
+    padding: 13px var(--gut) 9px;
   }
   .board nav a[aria-current] {
     text-decoration: underline;
@@ -481,7 +618,7 @@ html:not(.js)
 
 /* the street outside */
 .pavement {
-  border-top: var(--w) solid var(--ink);
+  border-top: var(--w) solid var(--wall);
   background: var(--street);
   padding: 60px calc(var(--gut) + var(--w)) 64px;
 }
@@ -521,4 +658,54 @@ html:not(.js)
   .pavement-note {
     grid-column: 1;
   }
+}
+
+/* the light switch */
+.theme {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.theme:hover {
+  background: var(--street);
+}
+.theme svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme .sun,
+:root[data-theme='dark'] .theme .moon {
+  display: none;
+}
+:root[data-theme='dark'] .theme .sun {
+  display: block;
+}
+.menu-theme {
+  display: none;
+}
+@media (max-width: 700px) {
+  .board .theme {
+    display: none;
+  }
+}
+html:not(.js) :is(.theme, .menu-theme) {
+  display: none;
+}
+/* the black owl and the little plan, on a dark bar */
+:root[data-theme='dark'] .brand img {
+  filter: invert(0.92);
+}
+:root[data-theme='dark'] .here img {
+  filter: contrast(1.15) saturate(1.35);
 }

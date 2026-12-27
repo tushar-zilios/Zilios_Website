@@ -44,13 +44,6 @@
       <button class="act" type="button" data-act="close" data-from aria-pressed="false">Close a task</button>
       <i class="gap gap-down" style="--at:calc(100% - 155px * var(--s) - var(--d) / 2)"></i>
     </div>
-    <div class="unit unit-people in-people" data-unit="people">
-      <a href="/people">People</a>
-      <p>Attendance, leave, payroll</p>
-      <!--plan:home-people-->
-      <button class="act" type="button" data-act="leave" data-from aria-pressed="false">Approve leave</button>
-      <i class="gap gap-up"></i>
-    </div>
     <div class="unit unit-space in-workspace" data-unit="workspace">
       <a href="/workspace">Workspace</a>
       <p>Calendar, chat, mail, files</p>
@@ -60,9 +53,9 @@
     </div>
     <div class="unit unit-zi in-zi" data-unit="zi">
       <a href="/zi">ZI</a>
-      <p>The assistant</p>
+      <p>Helps in every room</p>
       <!--plan:home-zi-->
-      <button class="act" type="button" data-act="ask" data-from aria-pressed="false">Ask for a task</button>
+      <button class="act" type="button" data-act="ask" data-from aria-pressed="false">Ask ZI</button>
       <i class="gap gap-up"></i>
     </div>
     <svg class="route" aria-hidden="true" focusable="false"></svg>
@@ -72,9 +65,9 @@
       <h2 class="fact">At 9:00 Asha opened one tab.</h2>
       <div class="two">
         <p class="lead">The dashboard says good morning, and one line under it says what needs Asha: a task that is late, a customer who owes money, bills that fall due this week. Asha chose what sits below it.</p>
-        <p>Behind it are the accounts, the task list, the calendar, the mailbox, the files and the payroll. They were built as one product, so the invoice knows the project, the calendar knows about leave, and nobody types the same thing twice.</p>
+        <p>Behind it are the accounts, the task list, the calendar, the mailbox and the files. They were built as one product, so the invoice knows the project, a message knows the task it is about, and nobody types the same thing twice.</p>
       </div>
-        <div class="win dash" role="img" aria-label="The Zef dashboard at nine in the morning. It greets Asha, says that three tasks are due today and nothing is overdue, and lists the tasks that need Asha, today's agenda, who is out and how the sprint is going.">
+        <div class="win dash" role="img" aria-label="The Zef dashboard at nine in the morning. It greets Asha, says that three tasks are due today and nothing is overdue, and lists the tasks that need Asha, today's agenda, the next holiday and how the sprint is going.">
           <div class="dash-side">
             <p class="dash-org"><b>N</b>Northwind Studio</p>
             <p class="dash-group">Overview</p>
@@ -92,7 +85,6 @@
             <p class="dash-group">Business</p>
             <ul>
               <li><svg class="i"><use href="#i-accountant"/></svg>Accountant</li>
-              <li><svg class="i"><use href="#i-people"/></svg>HRMS</li>
               <li><svg class="i"><use href="#i-doc"/></svg>Zoc</li>
               <li><svg class="i"><use href="#i-me"/></svg>My Space</li>
             </ul>
@@ -137,9 +129,8 @@
                 </ul>
               </div>
               <div class="card">
-                <b class="card-name">Team Out &amp; Holidays</b>
+                <b class="card-name">Holidays</b>
                 <ul class="rows">
-                  <li><span class="face f-ben">B</span>Ben<span>Working from home</span></li>
                   <li><svg class="i"><use href="#i-calendar"/></svg>Republic Day<span>26 January</span></li>
                 </ul>
               </div>
@@ -288,24 +279,6 @@
       </div>
     </section>
 
-    <section class="room in-people" id="leave" data-in="people">
-      <span class="by face f-meera" aria-hidden="true">M</span>
-      <h2 class="fact">At 3:20 Asha approved Meera’s leave, and Ben’s meeting heard about it.</h2>
-      <div class="leave">
-        <div class="win request">
-          <div class="req-top"><span class="face f-meera">M</span><p><b>Meera</b><span>Production, Bengaluru</span></p><span class="pill pending" data-leave="pill">Pending</span></div>
-          <dl><div><dt>Leave</dt><dd>Casual, 2 days</dd></div><div><dt>Dates</dt><dd>Thu 7 and Fri 8 January</dd></div><div><dt>Balance after</dt><dd>10 of 12 days</dd></div></dl>
-          <div class="req-do"><button type="button" class="btn btn-gold" data-leave="approve">Approve</button><button type="button" class="btn btn-line" data-leave="undo" hidden>Undo</button></div>
-        </div>
-        <ol class="ripples" aria-live="polite">
-          <li><b>Ben, who called the meeting</b><p class="yet">Nothing yet. The meeting is on for Thursday at 4:00.</p><p class="note"><svg class="i"><use href="#i-bell"/></svg><span>Meera is on approved leave (7 to 8 January) during “<span data-meeting>Site meeting at Kaveri</span>” (Thu 7 Jan, 4:00 PM). Suggested new time: Mon 11 Jan, 4:00 PM.</span></p></li>
-          <li><b>The team calendar</b><div class="week" aria-label="Week of 4 January"><span>Mon<b>4</b></span><span>Tue<b>5</b></span><span>Wed<b>6</b></span><span>Thu<b>7</b></span><span>Fri<b>8</b></span><i class="bar-leave">Meera on leave</i><i class="bar-meet">4:00 <span data-meeting>Site meeting at Kaveri</span></i></div></li>
-          <li><b>The workload table</b><p class="yet">Meera has no leave this week.</p><p class="load"><span class="face f-meera">M</span>Meera<span class="pill away">On leave</span><span class="muted">so whoever hands out Thursday’s work can see it</span></p></li>
-          <li><b>January’s payroll</b><p>Casual leave is paid, so nothing changes. Had it been unpaid, two days would come off the payslip.</p></li>
-        </ol>
-      </div>
-    </section>
-
     <section class="room in-accounts" id="bank" data-in="accounts">
       <span class="by face f-kabir" aria-hidden="true">K</span>
       <div class="sidebyside flip">
@@ -344,7 +317,7 @@
       <div class="sidebyside">
         <div>
           <h2 class="fact">At 6:20 Asha asked for tomorrow in a sentence.</h2>
-          <p class="lead">ZI, the assistant inside Zef, finds, creates and assigns tasks and looks after projects. It works with the access of the person who asks, lists each step it took, and waits for a yes before it deletes anything.</p>
+          <p class="lead">ZI is the assistant for the whole of Zef. It reads bills into Accounts, runs your task list, drafts mail, rewrites what you select and starts slide decks. When it runs an errand, it lists each step and waits for a yes before it deletes anything.</p>
           <p><a href="/zi">See what else ZI does, and how other AI tools can work with Zef</a></p>
         </div>
         <div class="win zi" aria-label="The ZI assistant">
@@ -367,7 +340,6 @@
         <li class="in-accounts"><a href="/accounts">Accounts</a><p>Invoices and bills</p><p>GST and TDS working</p><p>Stock and godowns</p><p>Bank matching</p><p>18 reports</p><p>Assets, loans, cap table</p></li>
         <li class="in-tracker"><a href="/tracker">Tracker</a><p>Tasks in five views</p><p>Sprints and epics</p><p>Projects and their money</p><p>Workload</p><p>Notes</p><p>Reminders</p></li>
         <li class="in-workspace"><a href="/workspace">Workspace</a><p>Calendar</p><p>Chat and calls</p><p>Your own mailbox</p><p>Drive</p><p>Documents and sheets</p><p>Whiteboard</p></li>
-        <li class="in-people"><a href="/people">People</a><p>Attendance and shifts</p><p>Leave</p><p>Payroll with PF and ESI</p><p>Hiring</p><p>Goals and reviews</p><p>A page for each person</p></li>
         <li class="in-zi"><a href="/zi">ZI</a><p>Runs your task list</p><p>Drafts tasks and mail</p><p>Rewrites your text</p><p>Reads bills from a photo</p><p>Starts a slide deck</p><p>Lets other AI tools in</p></li>
       </ul>
     </section>
@@ -380,7 +352,6 @@
         <div><dt>Does it make e-invoices and e-way bills?</dt><dd>Not with the government portal. If you need an IRN on every invoice today, tell us before you decide.</dd></div>
         <div><dt>Does it connect to my bank?</dt><dd>No live feed. You upload the statement and Zef matches it. It records payments, it does not move money.</dd></div>
         <div><dt>Can I bring my Tally data?</dt><dd>Yes, mostly. Groups, ledgers, stock items and the ledger lines of vouchers come in from Tally XML or Excel. Stock lines on old vouchers do not.</dd></div>
-        <div><dt>Does it pay salaries?</dt><dd>It works out payslips with PF and ESI and fills in the journal for you to post. You make the transfer from your bank.</dd></div>
         <div><dt>Is there a phone app?</dt><dd>Not in the app stores yet. Zef runs in the browser.</dd></div>
         <div><dt>Where do ZI’s answers come from?</dt><dd>From Google’s Gemini models. What you ask ZI is sent to them, and to a small outside model that sorts requests. ZI drafts, and a person checks.</dd></div>
         <div><dt>Can I just sign up?</dt><dd>Not on your own yet. We set up your organisation with you after a walkthrough.</dd></div>
@@ -393,7 +364,6 @@
         <ul class="tally">
           <li><b data-tally="sale">2 chairs</b> sold for <span data-tally="total">₹11,800</span></li>
           <li><b>1 meeting</b> <span data-tally="meeting">Ben made from a sentence</span></li>
-          <li><b>2 days</b> of leave <span data-tally="leave">Asha approved</span></li>
           <li><b data-tally="bank">5 of 5</b> bank lines <span data-tally="matcher">Kabir matched</span></li>
           <li>Books agree at <b data-tally="trial">₹7,76,800</b></li>
         </ul>

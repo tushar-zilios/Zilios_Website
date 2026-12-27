@@ -1,7 +1,7 @@
 import { $, $$, el, still } from '../dom.ts'
 
 type Spot = readonly [x: number, y: number]
-type Unit = 'accounts' | 'godown' | 'tracker' | 'workspace' | 'people' | 'zi'
+type Unit = 'accounts' | 'godown' | 'tracker' | 'workspace' | 'zi'
 
 interface Act {
   from: Unit
@@ -19,14 +19,6 @@ const acts: Record<string, Act> = {
       { unit: 'tracker', note: 'Kaveri project, income\u00a0₹10,000' },
     ],
   },
-  leave: {
-    from: 'people',
-    say: '<b>Asha approves Meera’s leave.</b> It goes on the team calendar and into the workload table, where the next person to plan something will see it.',
-    to: [
-      { unit: 'workspace', note: 'Meera on leave, Thu and Fri' },
-      { unit: 'tracker', note: 'Meera: on leave' },
-    ],
-  },
   close: {
     from: 'tracker',
     say: '<b>Asha closes a task.</b> The one that waited for it is free to start, and the card shared in the chat says so too.',
@@ -39,8 +31,12 @@ const acts: Record<string, Act> = {
   },
   ask: {
     from: 'zi',
-    say: '<b>Asha asks for it in a sentence.</b> ZI makes the task, gives it to Ben, and lists each step it took.',
-    to: [{ unit: 'tracker', note: 'Deliver the chairs, Ben, Fri 11 AM' }],
+    say: '<b>ZI helps in every room.</b> It reads a bill into a form, drafts an email and makes a task for Ben. A person checks the work.',
+    to: [
+      { unit: 'accounts', note: 'Bill read into a form' },
+      { unit: 'workspace', note: 'Email drafted' },
+      { unit: 'tracker', note: 'Task for Ben, Fri 11 AM' },
+    ],
   },
 }
 

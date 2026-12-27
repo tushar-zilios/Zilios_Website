@@ -3,7 +3,7 @@ import { inr } from '../books.ts'
 import { $, $$ } from '../dom.ts'
 
 type Tier = 'starter' | 'team' | 'business'
-const modules = { accounts: 'Accounts', tracker: 'Tracker', workspace: 'Workspace', people: 'People', zi: 'ZI' } as const
+const modules = { accounts: 'Accounts', tracker: 'Tracker', workspace: 'Workspace', zi: 'ZI' } as const
 type Module = keyof typeof modules
 
 /** One chair for each person. A room holds sixty before the rest are only counted. */

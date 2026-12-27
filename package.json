@@ -17,6 +17,7 @@
     "vitest": "^4.0.0"
   },
   "dependencies": {
-    "@vercel/analytics": "^2.0.1"
+    "@vercel/analytics": "^2.0.1",
+    "three": "^0.180.0"
   }
 }

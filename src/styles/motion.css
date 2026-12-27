@@ -1,0 +1,377 @@
+/* Movement: one easing, short distances, and nothing moves for people who asked for stillness. */
+
+/* how far down you are */
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--w) * -1);
+  height: var(--w);
+  background: var(--gold);
+  transform-origin: 0 50%;
+  scale: 0 1;
+  pointer-events: none;
+}
+
+/* questions that open */
+.qa-all {
+  display: block;
+  margin: 40px 0 0 auto;
+  padding: 9px 16px 7px;
+  border: 2px solid var(--wall);
+  background: var(--sheet);
+  font-weight: 500;
+}
+.qa-all + .qa {
+  margin-top: 18px;
+}
+.qa-all:hover {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.qa.folds {
+  align-items: start;
+}
+.qa.folds > div {
+  padding: 0;
+}
+.qa-ask {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  padding: 22px 0 20px;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-weight: inherit;
+}
+/* a plus that turns into a minus */
+.qa-ask i {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  background:
+    linear-gradient(var(--ink) 0 0) center / 100% 3px no-repeat,
+    linear-gradient(var(--ink) 0 0) center / 3px 100% no-repeat;
+  transition:
+    rotate 0.35s var(--ease),
+    background-size 0.35s var(--ease);
+}
+.qa .open .qa-ask i {
+  rotate: 180deg;
+  background-size:
+    100% 3px,
+    3px 0;
+}
+.qa-ask:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+.qa-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.4s var(--ease),
+    visibility 0.4s;
+}
+.qa .open .qa-fold {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+.qa-fold > dd {
+  min-height: 0;
+  overflow: hidden;
+  margin: 0;
+}
+.qa .open dd {
+  padding-bottom: 26px;
+}
+
+/* the day, hour by hour */
+.clock {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px;
+  background: var(--sheet);
+  border: var(--w) solid var(--wall);
+  translate: -50% calc(100% + 30px);
+  visibility: hidden;
+  transition:
+    translate 0.45s var(--ease),
+    visibility 0.45s;
+}
+.clock.on {
+  translate: -50% 0;
+  visibility: visible;
+}
+.clock-step {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 19px;
+  line-height: 1;
+}
+.clock-step:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+/* the clock itself stands a little taller than the bar */
+.clock-face {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  margin: -22px 0;
+}
+.clock-face svg {
+  width: 100%;
+  height: 100%;
+}
+.clock-face .dial {
+  fill: var(--sheet);
+  stroke: var(--ink);
+  stroke-width: 3.5;
+}
+.clock-face line {
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.clock-face .quarter {
+  stroke-width: 2.4;
+}
+.clock-face :is(.hand-hour, .hand-minute) {
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  transform-origin: 24px 24px;
+  transition: rotate 0.9s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.clock-face .hand-minute {
+  stroke: var(--gold);
+  stroke-width: 2.4;
+}
+.clock-face .pin {
+  fill: var(--ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .clock-face :is(.hand-hour, .hand-minute) {
+    transition: none;
+  }
+}
+.clock-now {
+  min-width: 9.5em;
+  font-size: 15px;
+  line-height: 1;
+  white-space: nowrap;
+  padding-top: 3px;
+}
+.clock-now b {
+  font-weight: 600;
+  margin-right: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.clock-dots {
+  display: flex;
+}
+.clock-dots button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.clock-dots button::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--wall);
+  transition:
+    background-color 0.25s,
+    scale 0.25s var(--ease);
+}
+.clock-dots button:hover::before {
+  scale: 1.35;
+}
+.clock-dots .done::before {
+  background: var(--ink);
+}
+.clock-dots [aria-current]::before {
+  background: var(--gold);
+  scale: 1.35;
+}
+#ask,
+.building + .room,
+#sale,
+#tasks,
+#chat,
+#bank,
+#books {
+  scroll-margin-top: var(--head);
+}
+@media (max-width: 700px) {
+  .clock {
+    gap: 8px;
+  }
+  .clock-face {
+    width: 62px;
+    height: 62px;
+    margin: -18px 0;
+  }
+  .clock-dots {
+    display: none;
+  }
+}
+
+.ring-press {
+  position: fixed;
+  z-index: 70;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: press 0.5s ease-out forwards;
+}
+@keyframes press {
+  from {
+    scale: 0.2;
+  }
+  to {
+    scale: 1.4;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* one page fades into the next; the bar at the top stays put */
+  @view-transition {
+    navigation: auto;
+  }
+  .board {
+    view-transition-name: board;
+  }
+  ::view-transition-old(root) {
+    animation: leave 0.2s ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: enter 0.45s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* arriving as you scroll */
+  .arriving {
+    opacity: 0;
+    translate: 0 34px;
+  }
+  .arriving.here-now {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 0.6s ease-out,
+      translate 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* the top of each page comes in on load */
+  .entrance-say > *,
+  .hall > :is(h1, p) {
+    animation: enter 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .entrance-say > :nth-child(2),
+  .hall > :nth-child(2) {
+    animation-delay: 0.1s;
+  }
+  .entrance-say > :nth-child(n + 3),
+  .hall > :nth-child(n + 3) {
+    animation-delay: 0.2s;
+  }
+
+  /* things answer the pointer */
+  .btn,
+  .act,
+  .keyword,
+  .tabs button,
+  .swap button,
+  .stepper button {
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      translate 0.25s var(--ease),
+      scale 0.15s;
+  }
+  .btn:hover {
+    translate: 0 -2px;
+  }
+  :is(.btn, .act, .tabs button, .swap button, .stepper button, .clock-step):active:not(:disabled) {
+    scale: 0.95;
+  }
+  .board nav li a {
+    transition: background-color 0.25s;
+  }
+
+  /* a door swings open as you lean on it */
+  .suite li {
+    transition: background-color 0.3s;
+  }
+  .suite li::after {
+    transition:
+      rotate 0.5s var(--ease),
+      translate 0.5s var(--ease),
+      border-color 0.3s;
+  }
+  .suite p {
+    transition: translate 0.35s var(--ease);
+  }
+  .suite li:is(:hover, :focus-within) p {
+    translate: 8px 0;
+  }
+
+  .reel video {
+    transition:
+      translate 0.3s var(--ease),
+      box-shadow 0.3s var(--ease);
+  }
+  .reel:hover video {
+    translate: -4px -4px;
+    box-shadow: 8px 8px 0 var(--gold);
+  }
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+    translate: 0 -14px;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+}
+
+@media print {
+  .clock,
+  .progress,
+  .qa-all,
+  .qa-ask i {
+    display: none;
+  }
+  .arriving {
+    opacity: 1;
+    translate: none;
+  }
+  .qa-fold {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+}

@@ -11,7 +11,7 @@
   align-items: center;
   gap: 16px;
   padding: 16px 0 14px;
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--wall);
 }
 .pick .check {
   gap: 18px;
@@ -29,13 +29,13 @@
   color: var(--ink-soft);
 }
 .pick li:not(.on) b {
-  color: #6b6b6b;
+  color: var(--fg-6b6b6b);
 }
 .count {
   display: flex;
   flex: none;
-  background: #fff;
-  border: 2px solid var(--ink);
+  background: var(--sheet);
+  border: 2px solid var(--wall);
 }
 .count button {
   display: grid;
@@ -51,7 +51,7 @@
 .count input {
   width: 62px;
   border: 0;
-  border-inline: 2px solid var(--ink);
+  border-inline: 2px solid var(--wall);
   border-radius: 0;
   background: none;
   text-align: center;
@@ -66,14 +66,14 @@
   -webkit-appearance: none;
 }
 .count input:disabled {
-  color: #6b6b6b;
+  color: var(--fg-6b6b6b);
 }
 .pick-how {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 22px 40px;
   padding-top: 28px;
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--wall);
 }
 .pick-how .check {
   margin-right: 18px;
@@ -86,8 +86,8 @@
 .bill {
   position: sticky;
   top: calc(var(--head) + 30px);
-  background: #fff;
-  border: var(--w) solid var(--ink);
+  background: var(--sheet);
+  border: var(--w) solid var(--wall);
 }
 .bill h3 {
   padding: 20px 22px 15px;
@@ -99,15 +99,15 @@
 .order-list {
   display: grid;
   gap: var(--w);
-  border-block: var(--w) solid var(--ink);
-  background: var(--ink);
+  border-block: var(--w) solid var(--wall);
+  background: var(--wall);
 }
 .order-list li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0 14px;
   padding: 14px 22px 13px;
-  background: var(--floor, #fff);
+  background: var(--floor, var(--sheet));
 }
 .order-list b {
   font-weight: 500;
@@ -182,7 +182,7 @@
   text-align: left;
   vertical-align: baseline;
   padding: 15px 20px 12px 0;
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--wall);
 }
 .plans thead th {
   font-size: clamp(27px, 2.7vw, 48px);
@@ -190,10 +190,10 @@
   font-weight: 450;
   font-stretch: 122%;
   letter-spacing: -0.045em;
-  border-bottom: 3px solid var(--ink);
+  border-bottom: 3px solid var(--wall);
 }
 .plans thead td {
-  border-bottom: 3px solid var(--ink);
+  border-bottom: 3px solid var(--wall);
 }
 .plans tbody th {
   font-weight: 500;
@@ -211,11 +211,11 @@
     display: grid;
     grid-template-columns: 4fr 5fr 5fr;
     gap: 0 12px;
-    border-bottom: 1px solid var(--ink);
+    border-bottom: 1px solid var(--wall);
     padding: 13px 0 10px;
   }
   .plans thead tr {
-    border-bottom: 3px solid var(--ink);
+    border-bottom: 3px solid var(--wall);
   }
   .plans :is(th, td),
   .plans thead th {

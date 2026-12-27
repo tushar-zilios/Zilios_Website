@@ -5,7 +5,6 @@ const nav = [
   ['accounts', 'Accounts'],
   ['tracker', 'Tracker'],
   ['workspace', 'Workspace'],
-  ['people', 'People'],
   ['zi', 'ZI'],
   ['pricing', 'Pricing'],
 ] as const
@@ -43,33 +42,34 @@ export function head(page: string): string {
 <meta property="og:image" content="${site.url}/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A floor plan with thick black walls and five coloured rooms, beside the words: The whole business, under one roof.">
+<meta property="og:image:alt" content="A floor plan with thick black walls and coloured rooms, beside the words: The whole business, under one roof.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/owl.svg" type="image/svg+xml">
 <link rel="alternate icon" href="/favicon.png" type="image/png">
 <link rel="preload" href="/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>${structured}
-<script>document.documentElement.classList.add('js')</script>`
+<script>var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('zef-theme')}catch(e){}d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>`
 }
 
 export function header(page: string): string {
   const links = nav
     .map(([slug, label]) => `<li><a class="in-${slug}" href="/${slug}"${slug === page ? ' aria-current="page"' : ''}>${label}</a></li>`)
     .join('')
-  // The same six rooms as the plan on the home page: the hall, then the modules.
-  const here = ['hall', 'accounts', 'tracker', 'people', 'workspace', 'zi']
-    .map((room) => `<i class="in-${room}${room === page || (room === 'hall' && page === 'index') ? ' on' : ''}"></i>`)
-    .join('')
+  // The plan in the bar is rendered in Blender (brand/floorplan.py), one picture per room.
+  const room = ['accounts', 'tracker', 'workspace', 'zi'].includes(page) ? page : 'hall'
   return `${sprite()}
 <a class="skip" href="#main">Skip to the content</a>
 <header class="board">
   <a class="brand" href="/" aria-label="Zef, home"><img src="/owl.svg" alt="" width="38" height="38"><span>Zef</span></a>
   <nav id="menu" aria-label="Main">
     <ul>${links}</ul>
+    <button class="menu-map" type="button" aria-haspopup="dialog">Floor plan in 3D</button>
+    <button class="menu-theme" type="button" aria-pressed="false">Dark mode</button>
     <a class="menu-signin" href="${site.appUrl}">Sign in</a>
   </nav>
   <div class="board-end">
-    <span class="here" aria-hidden="true">${here}</span>
+    <button class="here" type="button" aria-haspopup="dialog" aria-label="Open the floor plan in 3D" title="Open the floor plan in 3D"><img src="/map/${room}.png" alt="" width="72" height="46"></button>
+    <button class="theme" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900 7 7M17 17l2.100 2.100M4.900 19.100 7 17M17 7l2.100-2.100"/></svg></button>
     <a class="signin" href="${site.appUrl}">Sign in</a>
     <a class="btn btn-ink" href="/walkthrough"${page === 'walkthrough' ? ' aria-current="page"' : ''}>Book a walkthrough</a>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu"><svg class="i"><use href="#i-menu"/></svg><span>Menu</span></button>

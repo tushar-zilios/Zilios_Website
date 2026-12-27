@@ -19,7 +19,7 @@
 }
 .wires path {
   fill: none;
-  stroke: #000;
+  stroke: var(--ink);
   stroke-width: 1.5;
 }
 .wires .done {
@@ -34,12 +34,12 @@
   align-items: flex-start;
   min-height: 204px;
   padding: 16px 18px 18px;
-  background: #fff;
-  border: var(--w) solid var(--ink);
+  background: var(--sheet);
+  border: var(--w) solid var(--wall);
   transition: background-color 0.3s;
 }
 .link.is-blocked {
-  background: #c9cac6;
+  background: var(--bg-c9cac6);
 }
 .link.is-closed {
   background: var(--tracker);
@@ -188,7 +188,7 @@
   gap: 10px 5vw;
   align-items: end;
   padding: 30px 0 34px;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 2px solid var(--wall);
 }
 .scale h3 {
   font-size: calc(30px + var(--n) * 2.3vw);
@@ -241,13 +241,13 @@
   padding: 16px 18px;
   border-radius: 8px;
   background: var(--ink);
-  color: #fff;
+  color: var(--on-ink);
 }
 .cb-alarm p {
   flex: 1 1 200px;
 }
 .cb-alarm p span {
-  color: #c9c9c9;
+  color: color-mix(in srgb, var(--on-ink) 80%, var(--ink));
 }
 .cb-alarm .i {
   font-size: 24px;

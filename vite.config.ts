@@ -33,7 +33,7 @@ function partials(relative: boolean): Plugin {
         if (relative) {
           out = out.replace(
             '</title>',
-            '</title>\n<meta name="claude:search" content="Website draft for Zef, the business platform by Zilios: a home page drawn as a floor plan, following one small business through one working day, and pages for Accounts, Tracker, Workspace, People, ZI, pricing, security and booking a walkthrough. Most pages have a working demo, such as an invoice that posts its own double entry.">',
+            '</title>\n<meta name="claude:search" content="Website draft for Zef, the business platform by Zilios: a home page drawn as a floor plan, following one small business through one working day, and pages for Accounts, Tracker, Workspace, ZI, pricing, security and booking a walkthrough. Most pages have a working demo, such as an invoice that posts its own double entry.">',
           )
           out = out.replace(/href="\/([a-z0-9-]*)(#[\w-]+)?"/g, (whole, slug: string, hash = '') =>
             slug === '' ? `href="index.html${hash}"` : slug in pages ? `href="${slug}.html${hash}"` : whole,

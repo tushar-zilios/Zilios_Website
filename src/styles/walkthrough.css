@@ -30,7 +30,7 @@
   width: 6.4em;
   max-width: calc(100vw - 2 * var(--gut) - 2 * var(--w) - 0.5em);
   border: 0;
-  border-bottom: 4px solid var(--ink);
+  border-bottom: 4px solid var(--wall);
   border-radius: 0;
   background: none;
   padding: 0 4px;
@@ -47,7 +47,7 @@
   }
 }
 .gap::placeholder {
-  color: #6e6e6e;
+  color: var(--fg-6e6e6e);
   font-weight: 400;
   opacity: 1;
 }
@@ -57,11 +57,11 @@
 .gap:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 2px;
-  background: #fff;
+  background: var(--sheet);
 }
 .gap[aria-invalid='true'] {
   border-bottom-color: var(--bad);
-  background: #fdeceb;
+  background: var(--bg-fdeceb);
 }
 .measure {
   position: absolute !important;
@@ -114,8 +114,8 @@ form .btn {
   max-width: 860px;
   margin-bottom: 24px;
   padding: 26px 28px;
-  background: #fff;
-  border: var(--w) solid var(--ink);
+  background: var(--sheet);
+  border: var(--w) solid var(--wall);
   font: 450 19px/1.55 var(--display);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -130,7 +130,7 @@ form .btn {
 }
 .bring li {
   padding: 18px 0 14px;
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--wall);
   font-size: clamp(20px, 1.7vw, 28px);
   line-height: 1.32;
 }
