@@ -140,9 +140,17 @@ export const plans: Record<string, () => string> = {
         roundTable(216, 190, 66, 4) + laptop(216, 158, 180) + laptop(216, 224) + papers(182, 196, -12) + plant(80, 80, 24) + plant(388, 306, 20) +
         person('asha', 216, 107) + person('kabir', 216, 275) + person('leena', 552, 190, 90),
     ),
+  /* 404 in walls. The 0 is a room with a door, and somebody has ended up inside. */
   lost: () =>
     svg(
       640, 520,
-      `<path class="partition" d="M90 90h460v340H90z"/>` + `<path class="opening" d="M270 90h100"/><path class="swing" d="M370 90a100 100 0 0 1-100 100"/><path class="leaf" d="M270 90v100"/><path class="partition" d="M240 212h160"/>` + person('leena', 326, 168),
+      `<path class="partition lost-wall" pathLength="1" d="M160 400V110L36 312H212"/>` +
+        `<path class="partition lost-wall" pathLength="1" d="M284 390h-8q-32 0-32-32V142q0-32 32-32h88q32 0 32 32v216q0 32-32 32h-8"/>` +
+        `<path class="partition lost-wall" pathLength="1" d="M552 400V110L428 312H604"/>` +
+        `<g class="lost-door"><path class="swing" d="M356 390a72 72 0 0 0-72-72"/><path class="leaf" d="M284 390v-72"/></g>` +
+        walked('M30 478c70-52 120 34 190-6s10-78 66-64s44 48 34-20v-92') +
+        plant(70, 436, 22) + plant(596, 460, 28) + plant(600, 64, 18) + chair(346, 160, 30) + papers(292, 150, -18) +
+        `<g class="lost-mark"><text x="352" y="234">?</text></g>` +
+        person('leena', 320, 262),
     ),
 }

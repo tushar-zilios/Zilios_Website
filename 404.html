@@ -9,11 +9,15 @@
 <body>
 <!--header-->
 <main id="main">
-  <section class="entrance">
+  <section class="entrance lost">
     <div class="entrance-say">
       <h1>Wrong door.</h1>
       <p class="lead">There is nothing at this address. The page may have moved, or the link has a typing mistake in it.</p>
-      <a class="btn btn-ink" href="/">Go to the front door</a>
+      <p class="lost-at" hidden>You asked for <code></code></p>
+      <div class="lost-ways">
+        <a class="btn btn-ink" href="/">Go to the front door</a>
+        <button type="button" class="btn btn-line lost-back" hidden>Go back</button>
+      </div>
     </div>
     <!--plan:lost-->
   </section>

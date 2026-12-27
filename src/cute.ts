@@ -286,28 +286,55 @@ export function pose(move: Move, u: number) {
   return p
 }
 
-/** How far forward the eye is at any spot, read once into a grid. Model space, +z is forward. */
+/**
+ * How far forward the eye and face reach, on a grid over one eye. Each triangle is
+ * drawn into the grid, which takes a few milliseconds; casting a ray at every point
+ * froze the page as the owl arrived.
+ */
 function surface(parts: any[], model: any, mid: any, half: number, back: number) {
   const n = 36
-  const ray = new THREE.Raycaster()
-  const direction = new THREE.Vector3(0, 0, -1).transformDirection(model.matrixWorld)
   const toModel = model.matrixWorld.clone().invert()
-  const grid: number[] = []
-  for (let j = 0; j <= n; j++) {
-    for (let i = 0; i <= n; i++) {
-      const from = new THREE.Vector3(mid.x + (i / n - 0.5) * 2 * half, mid.y + (j / n - 0.5) * 2 * half, mid.z + 10).applyMatrix4(model.matrixWorld)
-      ray.set(from, direction)
-      const hit = ray.intersectObjects(parts, true)[0]
-      grid.push(hit ? hit.point.clone().applyMatrix4(toModel).z : back)
+  const grid = new Array<number>((n + 1) * (n + 1)).fill(-Infinity)
+  const cell = (2 * half) / n
+  const draw = (mesh: any) => {
+    const position = mesh.geometry.attributes.position
+    const into = toModel.clone().multiply(mesh.matrixWorld)
+    // grid coordinates across and up, model depth
+    const points = Array.from({ length: position.count }, (_, k) => {
+      const q = new THREE.Vector3().fromBufferAttribute(position, k).applyMatrix4(into)
+      q.x = (q.x - mid.x + half) / cell
+      q.y = (q.y - mid.y + half) / cell
+      return q
+    })
+    const index = mesh.geometry.index
+    const count = index ? index.count : position.count
+    for (let t = 0; t < count; t += 3) {
+      const [a, b, c] = [0, 1, 2].map((k) => points[index ? index.getX(t + k) : t + k]!)
+      const area = (b!.x - a!.x) * (c!.y - a!.y) - (c!.x - a!.x) * (b!.y - a!.y)
+      if (!area) continue
+      const right = Math.min(n, Math.floor(Math.max(a!.x, b!.x, c!.x)))
+      const top = Math.min(n, Math.floor(Math.max(a!.y, b!.y, c!.y)))
+      for (let j = Math.max(0, Math.ceil(Math.min(a!.y, b!.y, c!.y))); j <= top; j++) {
+        for (let i = Math.max(0, Math.ceil(Math.min(a!.x, b!.x, c!.x))); i <= right; i++) {
+          const wb = ((i - a!.x) * (c!.y - a!.y) - (c!.x - a!.x) * (j - a!.y)) / area
+          const wc = ((b!.x - a!.x) * (j - a!.y) - (i - a!.x) * (b!.y - a!.y)) / area
+          if (wb < -1e-6 || wc < -1e-6 || wb + wc > 1 + 1e-6) continue
+          const z = a!.z + wb * (b!.z - a!.z) + wc * (c!.z - a!.z)
+          const at = j * (n + 1) + i
+          if (z > grid[at]!) grid[at] = z
+        }
+      }
     }
   }
+  for (const part of parts) part.traverse((o: any) => o.isMesh && draw(o))
+  for (let k = 0; k < grid.length; k++) if (grid[k] === -Infinity) grid[k] = back
   return (x: number, y: number) => {
     const at = (v: number, m: number) => Math.min(n - 0.001, Math.max(0, ((v - m) / (2 * half) + 0.5) * n))
     const u = at(x, mid.x)
     const v = at(y, mid.y)
     const i = Math.floor(u)
     const j = Math.floor(v)
-    const g = (a: number, b: number) => grid[b * (n + 1) + a]
+    const g = (a: number, b: number) => grid[b * (n + 1) + a]!
     const low = g(i, j) + (g(i + 1, j) - g(i, j)) * (u - i)
     const high = g(i, j + 1) + (g(i + 1, j + 1) - g(i, j + 1)) * (u - i)
     return low + (high - low) * (v - j)

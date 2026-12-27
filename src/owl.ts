@@ -351,6 +351,16 @@ export async function owl(): Promise<void> {
     doors()
   }
 
+  // Everything slow happens before it is seen: the fonts settle, so the rooms stop moving,
+  // and the shaders for the owl and its treats are built, so no step of the walk is skipped.
+  canvas.style.visibility = 'hidden'
+  const extras = [tongue, ...treats.map((t) => t.thing)]
+  for (const x of extras) x.visible = true
+  const compiled = renderer.compileAsync(scene, camera)
+  for (const x of extras) x.visible = false
+  await Promise.all([compiled, document.fonts.ready])
+  renderer.render(scene, camera)
+
   // It walks in from the street.
   const street = $('.gap-street')
   const start = goal()
@@ -824,6 +834,7 @@ export async function owl(): Promise<void> {
     const box = size * 2.4
     canvas.style.transform = `translate(${pos.x - box / 2}px, ${pos.y - height - box * 0.75}px) scale(${unit})`
     canvas.style.transformOrigin = '50% 75%'
+    canvas.style.visibility = ''
     const shrink = 1 - clamp(height / (tall * 2)) * 0.55
     shadow.style.width = `${tall * 0.95}px`
     shadow.style.height = `${tall * 0.24}px`

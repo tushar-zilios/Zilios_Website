@@ -722,3 +722,67 @@ input[type='range']::-moz-range-thumb {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
   column-gap: clamp(20px, 3vw, 40px);
 }
+
+/* the wrong address */
+.lost .lost-at {
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+}
+.lost-at code {
+  padding: 2px 8px;
+  border: 2px dashed var(--ink);
+  font-size: 0.95em;
+}
+.lost-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.lost .lost-ways .btn {
+  margin-top: 0;
+}
+.lost .scene .lost-wall {
+  fill: none;
+  stroke-width: 18;
+  stroke-linejoin: miter;
+  stroke-linecap: square;
+}
+.lost-door .leaf {
+  transform-origin: 284px 390px;
+  transition: rotate 0.5s var(--ease);
+}
+.lost .scene:hover .lost-door .leaf {
+  rotate: 88deg;
+}
+.lost-mark text {
+  font-size: 52px;
+  font-weight: 600;
+  fill: var(--gold);
+  stroke: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lost .scene .lost-wall {
+    stroke-dasharray: 1;
+    animation: lost-build 1.4s var(--ease) both;
+  }
+  .lost .scene .lost-wall:nth-of-type(2) {
+    animation-delay: 0.25s;
+  }
+  .lost .scene .lost-wall:nth-of-type(3) {
+    animation-delay: 0.5s;
+  }
+  .lost-mark {
+    animation: lost-wonder 2.2s ease-in-out infinite;
+  }
+}
+@keyframes lost-build {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes lost-wonder {
+  50% {
+    translate: 0 -10px;
+  }
+}
